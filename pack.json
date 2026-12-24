@@ -1,0 +1,640 @@
+{
+    "schema": 1,
+    "id": "nuclear-option-modpack",
+    "name": "Nvega's Nuclear Option pack",
+    "version": 1,
+    "gameVersion": null,
+    "published": "2026-12-24T22:03:11.122903700Z",
+    "exclusive": true,
+    "mods": [
+        {
+            "id": "A19J",
+            "source": "registry",
+            "version": "0.3.0",
+            "enabled": true,
+            "extends": null,
+            "files": []
+        },
+        {
+            "id": "BepInEx.ConfigurationManager",
+            "source": "registry",
+            "version": "18.4.1",
+            "enabled": true,
+            "extends": null,
+            "files": []
+        },
+        {
+            "id": "MapMouseSelect",
+            "source": "files",
+            "version": "0.3.4.1",
+            "enabled": true,
+            "extends": null,
+            "files": [
+                {
+                    "path": "MapMouseSelect/LICENSE",
+                    "url": "files/MapMouseSelect/MapMouseSelect/LICENSE",
+                    "sha256": "230184f60bae2feaf244f10a8bac053c8ff33a183bcc365b4d8b876d2b7f4809",
+                    "size": 35823
+                },
+                {
+                    "path": "MapMouseSelect/MapMouseSelect.dll",
+                    "url": "files/MapMouseSelect/MapMouseSelect/MapMouseSelect.dll",
+                    "sha256": "14399ba9935bcaa1b1d31e423e38e71a70afa5010bbd6d753e532ed523c23668",
+                    "size": 89088
+                },
+                {
+                    "path": "MapMouseSelect/README.md",
+                    "url": "files/MapMouseSelect/MapMouseSelect/README.md",
+                    "sha256": "4d703f0101eccce9600c9727aa98c61af51bf9a7e0074216c450ab79a76abdab",
+                    "size": 6253
+                },
+                {
+                    "path": "MapMouseSelect/meta.json",
+                    "url": "files/MapMouseSelect/MapMouseSelect/meta.json",
+                    "sha256": "0812000549fca20f66a3fdf4f73167b065ace576ef1cd9641be631bfde322b8e",
+                    "size": 400
+                }
+            ]
+        },
+        {
+            "id": "MercatorStealthPods",
+            "source": "registry",
+            "version": "1.1.1",
+            "enabled": true,
+            "extends": null,
+            "files": []
+        },
+        {
+            "id": "MercatorTanker",
+            "source": "registry",
+            "version": "0.5.2",
+            "enabled": true,
+            "extends": null,
+            "files": []
+        },
+        {
+            "id": "MeridianWorks",
+            "source": "files",
+            "version": "1.3.35",
+            "enabled": true,
+            "extends": null,
+            "files": [
+                {
+                    "path": "ATTRIBUTION.md",
+                    "url": "files/MeridianWorks/ATTRIBUTION.md",
+                    "sha256": "a1fb09a11ed2b00fea694ce347f1e4ab53b85d00f507e87f9aa1bc69f17e6d0c",
+                    "size": 10824
+                },
+                {
+                    "path": "LICENSE",
+                    "url": "files/MeridianWorks/LICENSE",
+                    "sha256": "d07988f4be47912f75a73b44da8a9c0b602bf6c8ced69de858b848f379ecd973",
+                    "size": 19053
+                },
+                {
+                    "path": "MeridianWorksMod.dll",
+                    "url": "files/MeridianWorks/MeridianWorksMod.dll",
+                    "sha256": "d5e29ef5bb55e6019fae84bab32095d27a5b5fd695318d30fe9518edb831f94f",
+                    "size": 58940928
+                }
+            ]
+        },
+        {
+            "id": "NO-cargo-reticule",
+            "source": "registry",
+            "version": "1.0.0",
+            "enabled": true,
+            "extends": null,
+            "files": []
+        },
+        {
+            "id": "NoMissileCam",
+            "source": "registry",
+            "version": "0.3.5",
+            "enabled": true,
+            "extends": null,
+            "files": []
+        },
+        {
+            "id": "NoWingmen",
+            "source": "registry",
+            "version": "2.2.6",
+            "enabled": true,
+            "extends": null,
+            "files": []
+        },
+        {
+            "id": "NuclearOption-Simple-Missile-Bomb-Tracker-and-Tac-Map-Trails",
+            "source": "registry",
+            "version": "1.0.2",
+            "enabled": true,
+            "extends": null,
+            "files": []
+        },
+        {
+            "id": "NuclearOptionBuilder",
+            "source": "registry",
+            "version": "1.1.12",
+            "enabled": true,
+            "extends": null,
+            "files": []
+        },
+        {
+            "id": "ORTIZ-Ops-AIArsenal",
+            "source": "registry",
+            "version": "0.2.0",
+            "enabled": true,
+            "extends": null,
+            "files": []
+        },
+        {
+            "id": "ORTIZ-Ops-FieldCommand",
+            "source": "registry",
+            "version": "0.24.0",
+            "enabled": true,
+            "extends": null,
+            "files": []
+        },
+        {
+            "id": "ORTIZ-Ops-MissionPresets",
+            "source": "registry",
+            "version": "1.3.0",
+            "enabled": true,
+            "extends": null,
+            "files": []
+        },
+        {
+            "id": "PB22Trident",
+            "source": "registry",
+            "version": "1.3.0",
+            "enabled": true,
+            "extends": null,
+            "files": []
+        },
+        {
+            "id": "Pauel3312.NOMissingWeapons",
+            "source": "registry",
+            "version": "0.35.0.0",
+            "enabled": true,
+            "extends": null,
+            "files": []
+        },
+        {
+            "id": "ThirdPersonHUDPlusStandalone",
+            "source": "registry",
+            "version": "1.2.0",
+            "enabled": true,
+            "extends": null,
+            "files": []
+        },
+        {
+            "id": "UIPlus",
+            "source": "registry",
+            "version": "0.5.0",
+            "enabled": true,
+            "extends": null,
+            "files": []
+        },
+        {
+            "id": "WyvernFlight",
+            "source": "registry",
+            "version": "0.9.46",
+            "enabled": true,
+            "extends": null,
+            "files": []
+        },
+        {
+            "id": "aryx.f16m",
+            "source": "registry",
+            "version": "1.2.8",
+            "enabled": true,
+            "extends": null,
+            "files": []
+        },
+        {
+            "id": "aryx.f22e",
+            "source": "registry",
+            "version": "1.0.6",
+            "enabled": true,
+            "extends": null,
+            "files": []
+        },
+        {
+            "id": "aryx.f99",
+            "source": "registry",
+            "version": "1.1.8",
+            "enabled": true,
+            "extends": null,
+            "files": []
+        },
+        {
+            "id": "aryx.fs41",
+            "source": "registry",
+            "version": "1.2.5",
+            "enabled": true,
+            "extends": null,
+            "files": []
+        },
+        {
+            "id": "aryx.mc260",
+            "source": "registry",
+            "version": "1.2.9",
+            "enabled": true,
+            "extends": null,
+            "files": []
+        },
+        {
+            "id": "aryx.navex",
+            "source": "registry",
+            "version": "1.0.5",
+            "enabled": true,
+            "extends": null,
+            "files": []
+        },
+        {
+            "id": "aryx.weaponpack",
+            "source": "registry",
+            "version": "1.1.4",
+            "enabled": true,
+            "extends": null,
+            "files": []
+        },
+        {
+            "id": "baanish-armory",
+            "source": "registry",
+            "version": "0.7.1",
+            "enabled": true,
+            "extends": null,
+            "files": []
+        },
+        {
+            "id": "baanish.centurion",
+            "source": "registry",
+            "version": "0.4.3",
+            "enabled": true,
+            "extends": null,
+            "files": []
+        },
+        {
+            "id": "blacknight2u.f117a.nighthawk",
+            "source": "registry",
+            "version": "0.9.0",
+            "enabled": true,
+            "extends": null,
+            "files": []
+        },
+        {
+            "id": "blueprinter.hydra",
+            "source": "registry",
+            "version": "1.0.0",
+            "enabled": true,
+            "extends": null,
+            "files": []
+        },
+        {
+            "id": "blueprinter.ternion",
+            "source": "registry",
+            "version": "1.1.1",
+            "enabled": true,
+            "extends": null,
+            "files": []
+        },
+        {
+            "id": "com.nikkorap.blueprinter",
+            "source": "registry",
+            "version": "2.2.2",
+            "enabled": true,
+            "extends": null,
+            "files": []
+        },
+        {
+            "id": "evictor.a55b",
+            "source": "registry",
+            "version": "1.0.1",
+            "enabled": true,
+            "extends": null,
+            "files": []
+        },
+        {
+            "id": "jpt.groundunits",
+            "source": "registry",
+            "version": "0.1.7",
+            "enabled": true,
+            "extends": null,
+            "files": []
+        },
+        {
+            "id": "kobalt.takecontrol",
+            "source": "registry",
+            "version": "0.1.0",
+            "enabled": true,
+            "extends": null,
+            "files": []
+        },
+        {
+            "id": "no-autopilot-mod",
+            "source": "registry",
+            "version": "6.1.2",
+            "enabled": true,
+            "extends": null,
+            "files": []
+        },
+        {
+            "id": "nukeops.huntsmen",
+            "source": "registry",
+            "version": "0.5.35",
+            "enabled": true,
+            "extends": null,
+            "files": []
+        },
+        {
+            "id": "rykerindustries",
+            "source": "registry",
+            "version": "0.1.4",
+            "enabled": true,
+            "extends": null,
+            "files": []
+        }
+    ],
+    "configs": [
+        {
+            "path": "Aryx_F22E_StrikeRaptor.FCS.cfg",
+            "mode": "keys",
+            "set": {},
+            "defaults": {},
+            "url": null,
+            "sha256": null
+        },
+        {
+            "path": "Aryx_MC260_Chimera.cfg",
+            "mode": "keys",
+            "set": {},
+            "defaults": {},
+            "url": null,
+            "sha256": null
+        },
+        {
+            "path": "NoWingmen.cfg",
+            "mode": "keys",
+            "set": {},
+            "defaults": {},
+            "url": null,
+            "sha256": null
+        },
+        {
+            "path": "ORTIZ.AIArsenal.cfg",
+            "mode": "keys",
+            "set": {},
+            "defaults": {},
+            "url": null,
+            "sha256": null
+        },
+        {
+            "path": "UIPlus.cfg",
+            "mode": "keys",
+            "set": {},
+            "defaults": {},
+            "url": null,
+            "sha256": null
+        },
+        {
+            "path": "baanish.centurion.cfg",
+            "mode": "keys",
+            "set": {},
+            "defaults": {},
+            "url": null,
+            "sha256": null
+        },
+        {
+            "path": "br.japensou.nuclearoption.strategiclaser300m.cfg",
+            "mode": "keys",
+            "set": {},
+            "defaults": {},
+            "url": null,
+            "sha256": null
+        },
+        {
+            "path": "c75.mothership.cfg",
+            "mode": "keys",
+            "set": {},
+            "defaults": {},
+            "url": null,
+            "sha256": null
+        },
+        {
+            "path": "cade.fortress.cfg",
+            "mode": "keys",
+            "set": {},
+            "defaults": {},
+            "url": null,
+            "sha256": null
+        },
+        {
+            "path": "com.groundcontrol.rts.cfg",
+            "mode": "keys",
+            "set": {},
+            "defaults": {},
+            "url": null,
+            "sha256": null
+        },
+        {
+            "path": "com.kerbiter.mapmouseselect.cfg",
+            "mode": "keys",
+            "set": {},
+            "defaults": {},
+            "url": null,
+            "sha256": null
+        },
+        {
+            "path": "com.meridianworks.cfg",
+            "mode": "keys",
+            "set": {},
+            "defaults": {},
+            "url": null,
+            "sha256": null
+        },
+        {
+            "path": "com.minec.bote.inputs.cfg",
+            "mode": "keys",
+            "set": {},
+            "defaults": {},
+            "url": null,
+            "sha256": null
+        },
+        {
+            "path": "com.nikkorap.blueprinter.cfg",
+            "mode": "keys",
+            "set": {},
+            "defaults": {},
+            "url": null,
+            "sha256": null
+        },
+        {
+            "path": "com.nuclearoption.buildingplacement.cfg",
+            "mode": "keys",
+            "set": {},
+            "defaults": {},
+            "url": null,
+            "sha256": null
+        },
+        {
+            "path": "com.qwerty1423.NOAutopilot.cfg",
+            "mode": "keys",
+            "set": {
+                "PID (Warning: Improper values may cause instability.)": {
+                    "01. Altitude > VS": "0.5|0|3|50|1|0|1|1|0|0|0|0|0",
+                    "02. VS > Pitch": "2.44967771875362|2.31068044043631|0.549968619394224|50|1|0|1|1|0|0|0|0|0",
+                    "03. Pitch > Stick": "0.02|5.7512084040881|0.12329376291698|5|1|0.1|1|0.3|0|0|0|0|0",
+                    "05. Roll > Roll Rate": "5|0|0.2|50|1|0|1|1|0|0|0|0|0",
+                    "06. Roll Rate > Stick": "0.004|0.385163458901902|0|50|1|0|1|1|0|0|0|0|0",
+                    "07. Yaw": "0.0608048400523121|1.48494120258688|0.742470601293442|0.1|1|0|1|1|0|0|0|0|0",
+                    "08. Track > Track Rate": "0.01|1|0|50|1|0|1|1|0|0|0|0|1",
+                    "09. Speed > Throttle": "0.276635855846017|4.55835278395057|0.486418840935585|1|1|0|1|1|0|0|0|0|0",
+                    "10. G-Force > Stick": "0.448050807726941|0.947761066338411|0|50|1|0|1|0.1|0|0|0|0|0",
+                    "11. LVL CHG Speed > VS": "1.5|4|0|50|1|0|1|1|0|0|0|0|0"
+                },
+                "PID Gain Scheduling (much basic)": {
+                    "01. VS > Pitch Schedule": "18750|0.3|0.3|0|0.1|10",
+                    "02. Pitch > Stick Schedule": "18750|0.3|0.3|0|0.1|10",
+                    "03. Roll > Stick Schedule": "18750|0.3|0.3|0|0.1|10",
+                    "04. Speed > Throttle Schedule": "18750|0|0|0|1|1"
+                }
+            },
+            "defaults": {},
+            "url": null,
+            "sha256": null
+        },
+        {
+            "path": "community.nuclearoption.cargoreticle.cfg",
+            "mode": "keys",
+            "set": {},
+            "defaults": {},
+            "url": null,
+            "sha256": null
+        },
+        {
+            "path": "evictor.a55b.cfg",
+            "mode": "keys",
+            "set": {},
+            "defaults": {},
+            "url": null,
+            "sha256": null
+        },
+        {
+            "path": "jp.kr67ifritfamily.krb67a.cfg",
+            "mode": "keys",
+            "set": {},
+            "defaults": {},
+            "url": null,
+            "sha256": null
+        },
+        {
+            "path": "jp.kr67ifritfamily.ngad.cfg",
+            "mode": "keys",
+            "set": {},
+            "defaults": {},
+            "url": null,
+            "sha256": null
+        },
+        {
+            "path": "jp.nuclearoption.mercatorvtol.cfg",
+            "mode": "keys",
+            "set": {},
+            "defaults": {},
+            "url": null,
+            "sha256": null
+        },
+        {
+            "path": "jpt.groundunits.cargoprofiles.cfg",
+            "mode": "keys",
+            "set": {},
+            "defaults": {},
+            "url": null,
+            "sha256": null
+        },
+        {
+            "path": "local.nuclearoption.thirdpersonhudplusstandalone.cfg",
+            "mode": "keys",
+            "set": {},
+            "defaults": {},
+            "url": null,
+            "sha256": null
+        },
+        {
+            "path": "local.x02s.wyvern.flight.cfg",
+            "mode": "keys",
+            "set": {},
+            "defaults": {},
+            "url": null,
+            "sha256": null
+        },
+        {
+            "path": "nick.nuclearoption.pb22trident.cfg",
+            "mode": "keys",
+            "set": {},
+            "defaults": {},
+            "url": null,
+            "sha256": null
+        },
+        {
+            "path": "nuclearoption.simplemissilebombtrackerandtacmaptrails.cfg",
+            "mode": "keys",
+            "set": {},
+            "defaults": {},
+            "url": null,
+            "sha256": null
+        },
+        {
+            "path": "nukeops.huntsmen.cfg",
+            "mode": "keys",
+            "set": {},
+            "defaults": {},
+            "url": null,
+            "sha256": null
+        },
+        {
+            "path": "ortiz.fieldcommand.cfg",
+            "mode": "keys",
+            "set": {
+                "7. Stratagems": {
+                    "Strategic nuclear strike: munition": "Aryx_Hypersonic1_Nuke",
+                    "Tactical nuclear strike: munition": "Aryx_Hypersonic1_Nuke"
+                }
+            },
+            "defaults": {},
+            "url": null,
+            "sha256": null
+        },
+        {
+            "path": "ortiz.missionpresets.cfg",
+            "mode": "keys",
+            "set": {},
+            "defaults": {},
+            "url": null,
+            "sha256": null
+        },
+        {
+            "path": "patty5.mercator.tanker.cfg",
+            "mode": "keys",
+            "set": {},
+            "defaults": {},
+            "url": null,
+            "sha256": null
+        },
+        {
+            "path": "talamander.no.missilecam.cfg",
+            "mode": "keys",
+            "set": {},
+            "defaults": {},
+            "url": null,
+            "sha256": null
+        }
+    ],
+    "changelog": [
+        {
+            "version": 1,
+            "date": "2026-12-24T22:03:11.122903700Z",
+            "notes": "Initial pack: current install (game 0.35.4)"
+        }
+    ]
+}

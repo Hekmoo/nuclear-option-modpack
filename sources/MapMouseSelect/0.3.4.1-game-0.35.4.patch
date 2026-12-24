@@ -1,0 +1,96 @@
+diff --git a/src/MapMouseSelect/MapMouseSelect.csproj b/src/MapMouseSelect/MapMouseSelect.csproj
+index 2a65b9c..9a802e7 100644
+--- a/src/MapMouseSelect/MapMouseSelect.csproj
++++ b/src/MapMouseSelect/MapMouseSelect.csproj
+@@ -48,6 +48,11 @@
+       <HintPath>$(ManagedDir)\UnityEngine.UI.dll</HintPath>
+       <Private>false</Private>
+     </Reference>
++    <!-- Game 0.35.4 pans the map from the Input System pointer. -->
++    <Reference Include="Unity.InputSystem">
++      <HintPath>$(ManagedDir)\Unity.InputSystem.dll</HintPath>
++      <Private>false</Private>
++    </Reference>
+     <Reference Include="UnityEngine.InputLegacyModule">
+       <HintPath>$(ManagedDir)\UnityEngine.InputLegacyModule.dll</HintPath>
+       <Private>false</Private>
+diff --git a/src/MapMouseSelect/MapPanButton.cs b/src/MapMouseSelect/MapPanButton.cs
+index 26f0c05..0dc6748 100644
+--- a/src/MapMouseSelect/MapPanButton.cs
++++ b/src/MapMouseSelect/MapPanButton.cs
+@@ -1,4 +1,6 @@
+ using UnityEngine;
++using UnityEngine.InputSystem;
++using UnityEngine.InputSystem.Controls;
+ 
+ namespace MapMouseSelect
+ {
+@@ -20,5 +22,24 @@ namespace MapMouseSelect
+             var button = Plugin.PanButton != null ? (int)Plugin.PanButton.Value : vanillaButtonIndex;
+             return Input.GetMouseButton(button);
+         }
++
++        /// <summary>Stands in for <c>Pointer.press</c> in <c>DynamicMap.MapControls</c>, which since game 0.35.4
++        /// drives the map drag from the Input System pointer instead of <c>Input.GetMouseButton(0)</c>. On a mouse
++        /// the configured button is returned; any other pointer keeps its own press.</summary>
++        internal static ButtonControl Press(Pointer pointer)
++        {
++            if (Plugin.PanButton != null && pointer is Mouse mouse)
++            {
++                switch (Plugin.PanButton.Value)
++                {
++                    case MapPanButton.Right:
++                        return mouse.rightButton;
++                    case MapPanButton.Middle:
++                        return mouse.middleButton;
++                }
++            }
++
++            return pointer.press;
++        }
+     }
+ }
+diff --git a/src/MapMouseSelect/Patches.cs b/src/MapMouseSelect/Patches.cs
+index 84939bc..617d813 100644
+--- a/src/MapMouseSelect/Patches.cs
++++ b/src/MapMouseSelect/Patches.cs
+@@ -252,13 +252,14 @@ namespace MapMouseSelect
+         {
+             return !Marquee.OwnsMouse;
+         }
+-        /// <summary>Moves map panning off the hardcoded left mouse button. Gameplay-independent: the pan gate
+-        /// is the only plain Input.GetMouseButton call in MapControls, so exactly one site must match.</summary>
++        /// <summary>Moves map panning off the left mouse button. Since game 0.35.4 the drag reads
++        /// Pointer.press twice in MapControls (isPressed, then wasPressedThisFrame), and nothing else there does,
++        /// so exactly two sites must match.</summary>
+         [HarmonyTranspiler]
+         private static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> instructions)
+         {
+-            var original = AccessTools.Method(typeof(Input), nameof(Input.GetMouseButton), new[] { typeof(int) });
+-            var replacement = AccessTools.Method(typeof(PanButtonCompat), nameof(PanButtonCompat.GetMouseButton));
++            var original = AccessTools.PropertyGetter(typeof(UnityEngine.InputSystem.Pointer), "press");
++            var replacement = AccessTools.Method(typeof(PanButtonCompat), nameof(PanButtonCompat.Press));
+ 
+             var patched = 0;
+             var result = new List<CodeInstruction>();
+@@ -267,6 +268,7 @@ namespace MapMouseSelect
+             {
+                 if (original != null && replacement != null && instruction.Calls(original))
+                 {
++                    instruction.opcode = System.Reflection.Emit.OpCodes.Call;
+                     instruction.operand = replacement;
+                     patched++;
+                 }
+@@ -275,10 +277,10 @@ namespace MapMouseSelect
+ 
+             PanReplacements = patched;
+ 
+-            if (patched != 1)
++            if (patched != 2)
+             {
+                 Plugin.Log.LogWarning(
+-                    "Expected exactly one map-pan GetMouseButton call in DynamicMap.MapControls but found "
++                    "Expected exactly two map-pan Pointer.press reads in DynamicMap.MapControls but found "
+                     + patched + ". The PanButton setting will have no effect. The game may have changed.");
+             }
+ 
