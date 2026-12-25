@@ -2,9 +2,9 @@
     "schema": 1,
     "id": "nuclear-option-modpack",
     "name": "Nvega's Nuclear Option pack",
-    "version": 1,
+    "version": 2,
     "gameVersion": null,
-    "published": "2026-12-24T22:03:11.122903700Z",
+    "published": "2026-12-25T00:14:20.217892100Z",
     "exclusive": true,
     "mods": [
         {
@@ -13,7 +13,8 @@
             "version": "0.3.0",
             "enabled": true,
             "extends": null,
-            "files": []
+            "files": [],
+            "archive": null
         },
         {
             "id": "BepInEx.ConfigurationManager",
@@ -21,7 +22,22 @@
             "version": "18.4.1",
             "enabled": true,
             "extends": null,
-            "files": []
+            "files": [],
+            "archive": null
+        },
+        {
+            "id": "FS85C.Bullshark",
+            "source": "archive",
+            "version": "1.3.1",
+            "enabled": true,
+            "extends": null,
+            "files": [],
+            "archive": {
+                "path": "FS85C.Bullshark_1.3.1.zip",
+                "url": "https://github.com/deworadityapanji-ai/FS85C-Bullshark/releases/download/v1.3.1/FS85C.Bullshark_1.3.1.zip",
+                "sha256": "fafe0c6c2c821f1647b1587a88d02acebe7b90f988fa177e749aedc84646778b",
+                "size": -1
+            }
         },
         {
             "id": "MapMouseSelect",
@@ -54,7 +70,8 @@
                     "sha256": "0812000549fca20f66a3fdf4f73167b065ace576ef1cd9641be631bfde322b8e",
                     "size": 400
                 }
-            ]
+            ],
+            "archive": null
         },
         {
             "id": "MercatorStealthPods",
@@ -62,7 +79,8 @@
             "version": "1.1.1",
             "enabled": true,
             "extends": null,
-            "files": []
+            "files": [],
+            "archive": null
         },
         {
             "id": "MercatorTanker",
@@ -70,7 +88,8 @@
             "version": "0.5.2",
             "enabled": true,
             "extends": null,
-            "files": []
+            "files": [],
+            "archive": null
         },
         {
             "id": "MeridianWorks",
@@ -97,7 +116,8 @@
                     "sha256": "d5e29ef5bb55e6019fae84bab32095d27a5b5fd695318d30fe9518edb831f94f",
                     "size": 58940928
                 }
-            ]
+            ],
+            "archive": null
         },
         {
             "id": "NO-cargo-reticule",
@@ -105,7 +125,8 @@
             "version": "1.0.0",
             "enabled": true,
             "extends": null,
-            "files": []
+            "files": [],
+            "archive": null
         },
         {
             "id": "NoMissileCam",
@@ -113,7 +134,8 @@
             "version": "0.3.5",
             "enabled": true,
             "extends": null,
-            "files": []
+            "files": [],
+            "archive": null
         },
         {
             "id": "NoWingmen",
@@ -121,7 +143,8 @@
             "version": "2.2.6",
             "enabled": true,
             "extends": null,
-            "files": []
+            "files": [],
+            "archive": null
         },
         {
             "id": "NuclearOption-Simple-Missile-Bomb-Tracker-and-Tac-Map-Trails",
@@ -129,7 +152,8 @@
             "version": "1.0.2",
             "enabled": true,
             "extends": null,
-            "files": []
+            "files": [],
+            "archive": null
         },
         {
             "id": "NuclearOptionBuilder",
@@ -137,7 +161,8 @@
             "version": "1.1.12",
             "enabled": true,
             "extends": null,
-            "files": []
+            "files": [],
+            "archive": null
         },
         {
             "id": "ORTIZ-Ops-AIArsenal",
@@ -145,7 +170,8 @@
             "version": "0.2.0",
             "enabled": true,
             "extends": null,
-            "files": []
+            "files": [],
+            "archive": null
         },
         {
             "id": "ORTIZ-Ops-FieldCommand",
@@ -153,7 +179,8 @@
             "version": "0.24.0",
             "enabled": true,
             "extends": null,
-            "files": []
+            "files": [],
+            "archive": null
         },
         {
             "id": "ORTIZ-Ops-MissionPresets",
@@ -161,7 +188,8 @@
             "version": "1.3.0",
             "enabled": true,
             "extends": null,
-            "files": []
+            "files": [],
+            "archive": null
         },
         {
             "id": "PB22Trident",
@@ -169,7 +197,8 @@
             "version": "1.3.0",
             "enabled": true,
             "extends": null,
-            "files": []
+            "files": [],
+            "archive": null
         },
         {
             "id": "Pauel3312.NOMissingWeapons",
@@ -177,7 +206,8 @@
             "version": "0.35.0.0",
             "enabled": true,
             "extends": null,
-            "files": []
+            "files": [],
+            "archive": null
         },
         {
             "id": "ThirdPersonHUDPlusStandalone",
@@ -185,7 +215,8 @@
             "version": "1.2.0",
             "enabled": true,
             "extends": null,
-            "files": []
+            "files": [],
+            "archive": null
         },
         {
             "id": "UIPlus",
@@ -193,7 +224,8 @@
             "version": "0.5.0",
             "enabled": true,
             "extends": null,
-            "files": []
+            "files": [],
+            "archive": null
         },
         {
             "id": "WyvernFlight",
@@ -201,7 +233,8 @@
             "version": "0.9.46",
             "enabled": true,
             "extends": null,
-            "files": []
+            "files": [],
+            "archive": null
         },
         {
             "id": "aryx.f16m",
@@ -209,7 +242,8 @@
             "version": "1.2.8",
             "enabled": true,
             "extends": null,
-            "files": []
+            "files": [],
+            "archive": null
         },
         {
             "id": "aryx.f22e",
@@ -217,7 +251,8 @@
             "version": "1.0.6",
             "enabled": true,
             "extends": null,
-            "files": []
+            "files": [],
+            "archive": null
         },
         {
             "id": "aryx.f99",
@@ -225,7 +260,8 @@
             "version": "1.1.8",
             "enabled": true,
             "extends": null,
-            "files": []
+            "files": [],
+            "archive": null
         },
         {
             "id": "aryx.fs41",
@@ -233,7 +269,8 @@
             "version": "1.2.5",
             "enabled": true,
             "extends": null,
-            "files": []
+            "files": [],
+            "archive": null
         },
         {
             "id": "aryx.mc260",
@@ -241,7 +278,8 @@
             "version": "1.2.9",
             "enabled": true,
             "extends": null,
-            "files": []
+            "files": [],
+            "archive": null
         },
         {
             "id": "aryx.navex",
@@ -249,7 +287,8 @@
             "version": "1.0.5",
             "enabled": true,
             "extends": null,
-            "files": []
+            "files": [],
+            "archive": null
         },
         {
             "id": "aryx.weaponpack",
@@ -257,7 +296,8 @@
             "version": "1.1.4",
             "enabled": true,
             "extends": null,
-            "files": []
+            "files": [],
+            "archive": null
         },
         {
             "id": "baanish-armory",
@@ -265,7 +305,8 @@
             "version": "0.7.1",
             "enabled": true,
             "extends": null,
-            "files": []
+            "files": [],
+            "archive": null
         },
         {
             "id": "baanish.centurion",
@@ -273,7 +314,8 @@
             "version": "0.4.3",
             "enabled": true,
             "extends": null,
-            "files": []
+            "files": [],
+            "archive": null
         },
         {
             "id": "blacknight2u.f117a.nighthawk",
@@ -281,7 +323,8 @@
             "version": "0.9.0",
             "enabled": true,
             "extends": null,
-            "files": []
+            "files": [],
+            "archive": null
         },
         {
             "id": "blueprinter.hydra",
@@ -289,7 +332,8 @@
             "version": "1.0.0",
             "enabled": true,
             "extends": null,
-            "files": []
+            "files": [],
+            "archive": null
         },
         {
             "id": "blueprinter.ternion",
@@ -297,7 +341,8 @@
             "version": "1.1.1",
             "enabled": true,
             "extends": null,
-            "files": []
+            "files": [],
+            "archive": null
         },
         {
             "id": "com.nikkorap.blueprinter",
@@ -305,7 +350,8 @@
             "version": "2.2.2",
             "enabled": true,
             "extends": null,
-            "files": []
+            "files": [],
+            "archive": null
         },
         {
             "id": "evictor.a55b",
@@ -313,7 +359,8 @@
             "version": "1.0.1",
             "enabled": true,
             "extends": null,
-            "files": []
+            "files": [],
+            "archive": null
         },
         {
             "id": "jpt.groundunits",
@@ -321,7 +368,8 @@
             "version": "0.1.7",
             "enabled": true,
             "extends": null,
-            "files": []
+            "files": [],
+            "archive": null
         },
         {
             "id": "kobalt.takecontrol",
@@ -329,7 +377,8 @@
             "version": "0.1.0",
             "enabled": true,
             "extends": null,
-            "files": []
+            "files": [],
+            "archive": null
         },
         {
             "id": "no-autopilot-mod",
@@ -337,7 +386,8 @@
             "version": "6.1.2",
             "enabled": true,
             "extends": null,
-            "files": []
+            "files": [],
+            "archive": null
         },
         {
             "id": "nukeops.huntsmen",
@@ -345,7 +395,8 @@
             "version": "0.5.35",
             "enabled": true,
             "extends": null,
-            "files": []
+            "files": [],
+            "archive": null
         },
         {
             "id": "rykerindustries",
@@ -353,7 +404,8 @@
             "version": "0.1.4",
             "enabled": true,
             "extends": null,
-            "files": []
+            "files": [],
+            "archive": null
         }
     ],
     "configs": [
@@ -631,6 +683,11 @@
         }
     ],
     "changelog": [
+        {
+            "version": 2,
+            "date": "2026-12-25T00:14:20.217892100Z",
+            "notes": "Add FS-85C Bullshark 1.3.1 (linked from the author release)"
+        },
         {
             "version": 1,
             "date": "2026-12-24T22:03:11.122903700Z",
