@@ -2,9 +2,9 @@
     "schema": 1,
     "id": "nuclear-option-modpack",
     "name": "Nvega's Nuclear Option pack",
-    "version": 2,
+    "version": 3,
     "gameVersion": null,
-    "published": "2026-12-25T00:14:20.217892100Z",
+    "published": "2026-12-25T06:12:54.377302100Z",
     "exclusive": true,
     "mods": [
         {
@@ -311,7 +311,7 @@
         {
             "id": "baanish.centurion",
             "source": "registry",
-            "version": "0.4.3",
+            "version": "0.5.0",
             "enabled": true,
             "extends": null,
             "files": [],
@@ -356,7 +356,7 @@
         {
             "id": "evictor.a55b",
             "source": "registry",
-            "version": "1.0.1",
+            "version": "1.0.2",
             "enabled": true,
             "extends": null,
             "files": [],
@@ -379,6 +379,20 @@
             "extends": null,
             "files": [],
             "archive": null
+        },
+        {
+            "id": "legally-distinct-control",
+            "source": "archive",
+            "version": "1.0.0.9",
+            "enabled": true,
+            "extends": null,
+            "files": [],
+            "archive": {
+                "path": "legally-distinct-control-1.0.0.9-preview.zip",
+                "url": "https://github.com/falcon256/legally-distinct-control/releases/download/v1.0.0.9-preview/legally-distinct-control-1.0.0.9-preview.zip",
+                "sha256": "bcd863c97bdfe866d85a7bf1a3128006501d74036590c38b71ff4be63112f754",
+                "size": -1
+            }
         },
         {
             "id": "no-autopilot-mod",
@@ -683,6 +697,11 @@
         }
     ],
     "changelog": [
+        {
+            "version": 3,
+            "date": "2026-12-25T06:12:54.377302100Z",
+            "notes": "Add legally-distinct-control 1.0.0.9 (Ground Control RTS port for 0.35, linked); Centurion 0.5.0, A-55B 1.0.2"
+        },
         {
             "version": 2,
             "date": "2026-12-25T00:14:20.217892100Z",

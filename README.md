@@ -16,3 +16,12 @@ The pack pins every mod version, installs mods from the NOMNOM registry (each mo
 |---|---|---|---|
 | MeridianWorks 1.3.35 | Meridian Works 1.2.2 ported to game 0.35 | https://github.com/mosdef31/NO-Meridian-Works | CC BY 4.0; credits in `files/MeridianWorks/ATTRIBUTION.md` |
 | MapMouseSelect 0.3.4.1 | Map Mouse Select 0.3.4 with the map-pan fix for game 0.35.4 | https://github.com/Metadorius/MapMouseSelect (commit 31a1481) | GPL-3.0; source changes in `sources/MapMouseSelect/` |
+
+## Linked mods (downloaded from the author's own release)
+
+| Mod | What | Release | Licence |
+|---|---|---|---|
+| FS85C.Bullshark 1.3.1 | FS-85C Bullshark aircraft | https://github.com/deworadityapanji-ai/FS85C-Bullshark/releases/tag/v1.3.1 | Re-uploading not allowed, so it is linked |
+| legally-distinct-control 1.0.0.9-preview | falcon256's unofficial port of Ground Control (RTS) to game 0.35 (experimental). Based on Ground Control (RTS): https://github.com/simonsimme/Ground-Controll-RTS | https://github.com/falcon256/legally-distinct-control/releases/tag/v1.0.0.9-preview | Ground Control (RTS) License: source-available, non-commercial |
+
+legally-distinct-control uses the same plugin id as the original Ground Control (RTS) (`com.groundcontrol.rts`, same config file). Do not install both; the pack's exclusive mode moves the original out of `plugins/`.
