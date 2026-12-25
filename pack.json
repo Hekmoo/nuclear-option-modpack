@@ -2,9 +2,9 @@
     "schema": 1,
     "id": "nuclear-option-modpack",
     "name": "Nvega's Nuclear Option pack",
-    "version": 3,
+    "version": 4,
     "gameVersion": null,
-    "published": "2026-12-25T06:12:54.377302100Z",
+    "published": "2026-12-25T20:05:18.485231800Z",
     "exclusive": true,
     "mods": [
         {
@@ -193,12 +193,17 @@
         },
         {
             "id": "PB22Trident",
-            "source": "registry",
+            "source": "archive",
             "version": "1.3.0",
             "enabled": true,
             "extends": null,
             "files": [],
-            "archive": null
+            "archive": {
+                "path": "PB22Trident.dll",
+                "url": "https://github.com/NicksSoftwareFun/Nuclear-Option-PB-22-Trident-Aircraft-Mod/releases/download/v1.3.0/PB22Trident.dll",
+                "sha256": "a7c43a6a04f5980a69cf63a036755f57627ea2e39b3d12fb9ce9ea53fec543d9",
+                "size": -1
+            }
         },
         {
             "id": "Pauel3312.NOMissingWeapons",
@@ -311,7 +316,7 @@
         {
             "id": "baanish.centurion",
             "source": "registry",
-            "version": "0.5.0",
+            "version": "0.5.1",
             "enabled": true,
             "extends": null,
             "files": [],
@@ -351,6 +356,28 @@
             "enabled": true,
             "extends": null,
             "files": [],
+            "archive": null
+        },
+        {
+            "id": "com.nvega.noloadcompat",
+            "source": "files",
+            "version": "0.2.0",
+            "enabled": true,
+            "extends": null,
+            "files": [
+                {
+                    "path": "NOFit.dll",
+                    "url": "files/com.nvega.noloadcompat/NOFit.dll",
+                    "sha256": "11195e51aa80aaaf05d456d01172dbada5498144dea992c07cdb313bcf2676e7",
+                    "size": 36864
+                },
+                {
+                    "path": "NOLoadCompat.dll",
+                    "url": "files/com.nvega.noloadcompat/NOLoadCompat.dll",
+                    "sha256": "a87270c6b1e85e2454da71a637c87c48871fe74bad1be89f7f450c926be32608",
+                    "size": 116736
+                }
+            ],
             "archive": null
         },
         {
@@ -498,7 +525,11 @@
         {
             "path": "com.groundcontrol.rts.cfg",
             "mode": "keys",
-            "set": {},
+            "set": {
+                "UI": {
+                    "AlertWindow": "false"
+                }
+            },
             "defaults": {},
             "url": null,
             "sha256": null
@@ -531,6 +562,38 @@
             "path": "com.nikkorap.blueprinter.cfg",
             "mode": "keys",
             "set": {},
+            "defaults": {},
+            "url": null,
+            "sha256": null
+        },
+        {
+            "path": "com.nvega.noloadcompat.cfg",
+            "mode": "keys",
+            "set": {
+                "Fit": {
+                    "InternalStrict": "true",
+                    "MassTolerance": "1.1",
+                    "MinTakeoffFuel": "0.3",
+                    "RackTolerance": "1",
+                    "SizeTolerance": "1.1"
+                },
+                "General": {
+                    "AffectAI": "false",
+                    "Enabled": "true",
+                    "ReportOnly": "false",
+                    "RequireTestedVersions": "true"
+                },
+                "Rules": {
+                    "Allow": "",
+                    "Deny": "",
+                    "NeverAdd": "",
+                    "WideBayAircraft": "CargoJet1",
+                    "WideBayMassLimit": "0",
+                    "WideBaySetLimits": "",
+                    "WideBaySets": "Forward Drop Bays,Rear Drop Bays",
+                    "WideBaySizeLimit": "0"
+                }
+            },
             "defaults": {},
             "url": null,
             "sha256": null
@@ -697,6 +760,11 @@
         }
     ],
     "changelog": [
+        {
+            "version": 4,
+            "date": "2026-12-25T20:05:18.485231800Z",
+            "notes": "Add NOLoadCompat 0.2.0: modded weapons on vanilla and modded aircraft where they fit; C-75 drop bays take bombs, AGMs, cruise/anti-ship and AAMs. Centurion 0.5.1."
+        },
         {
             "version": 3,
             "date": "2026-12-25T06:12:54.377302100Z",
