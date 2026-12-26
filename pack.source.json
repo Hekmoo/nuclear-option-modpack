@@ -47,13 +47,14 @@
     "com.nvega.noloadcompat.cfg|Fit|InternalStrict",
     "com.nvega.noloadcompat.cfg|Fit|RackTolerance",
     "com.nvega.noloadcompat.cfg|Fit|MinTakeoffFuel",
+    "com.nvega.noloadcompat.cfg|Fit|RiseTolerance",
     "com.nvega.noloadcompat.cfg|Rules|Allow",
     "com.nvega.noloadcompat.cfg|Rules|Deny",
     "com.nvega.noloadcompat.cfg|Rules|NeverAdd",
+    "com.nvega.noloadcompat.cfg|Rules|Remove",
     "com.nvega.noloadcompat.cfg|Rules|WideBayAircraft",
     "com.nvega.noloadcompat.cfg|Rules|WideBaySets",
     "com.nvega.noloadcompat.cfg|Rules|WideBayMassLimit",
-    "com.nvega.noloadcompat.cfg|Rules|WideBaySizeLimit",
     "com.nvega.noloadcompat.cfg|Rules|WideBaySetLimits"
   ],
   "excludeKeys": [
@@ -74,6 +75,8 @@
     "com.groundcontrol.rts.cfg|Keybinds|CameraCenterFollow",
     "com.groundcontrol.rts.cfg|Keybinds|ToggleCommander",
     "com.groundcontrol.rts.cfg|Keybinds|ToggleUi",
+    "com.groundcontrol.rts.cfg|UI|TacticalMapPixels",
+    "com.groundcontrol.rts.cfg|UI|TacticalMapWidthPixels",
     "com.groundcontrol.rts.cfg|Keybinds|CameraForward",
     "com.groundcontrol.rts.cfg|Keybinds|CameraBackward",
     "com.groundcontrol.rts.cfg|Keybinds|CameraLeft",
@@ -159,5 +162,8 @@
     "Aryx_F22E_StrikeRaptor.FCS.cfg|5. Pitch stick curve|StickCurveRevision",
     "Aryx_F22E_StrikeRaptor.FCS.cfg|6. Lateral governor|GovernorRevision"
   ],
-  "excludeMods": []
+  "excludeMods": [
+    "diag.frameprof",
+    "diag.loadoutsmoke"
+  ]
 }

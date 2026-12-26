@@ -2,9 +2,9 @@
     "schema": 1,
     "id": "nuclear-option-modpack",
     "name": "Nvega's Nuclear Option pack",
-    "version": 4,
+    "version": 5,
     "gameVersion": null,
-    "published": "2026-12-25T20:05:18.485231800Z",
+    "published": "2026-12-26T04:47:21.843474500Z",
     "exclusive": true,
     "mods": [
         {
@@ -361,7 +361,7 @@
         {
             "id": "com.nvega.noloadcompat",
             "source": "files",
-            "version": "0.2.0",
+            "version": "0.3.0",
             "enabled": true,
             "extends": null,
             "files": [
@@ -374,8 +374,8 @@
                 {
                     "path": "NOLoadCompat.dll",
                     "url": "files/com.nvega.noloadcompat/NOLoadCompat.dll",
-                    "sha256": "a87270c6b1e85e2454da71a637c87c48871fe74bad1be89f7f450c926be32608",
-                    "size": 116736
+                    "sha256": "5be929aa73ba1ad55312a3eed2272608a3d1cbaa3ba6dc4321c39fa309ddef2d",
+                    "size": 136192
                 }
             ],
             "archive": null
@@ -526,6 +526,10 @@
             "path": "com.groundcontrol.rts.cfg",
             "mode": "keys",
             "set": {
+                "Gameplay": {
+                    "FormationShape": "3",
+                    "RadarExposureRings": "false"
+                },
                 "UI": {
                     "AlertWindow": "false"
                 }
@@ -575,6 +579,7 @@
                     "MassTolerance": "1.1",
                     "MinTakeoffFuel": "0.3",
                     "RackTolerance": "1",
+                    "RiseTolerance": "0.1",
                     "SizeTolerance": "1.1"
                 },
                 "General": {
@@ -587,11 +592,11 @@
                     "Allow": "",
                     "Deny": "",
                     "NeverAdd": "",
+                    "Remove": "Aryx_NuclearSubmunition1*,*legacy*",
                     "WideBayAircraft": "CargoJet1",
                     "WideBayMassLimit": "0",
                     "WideBaySetLimits": "",
-                    "WideBaySets": "Forward Drop Bays,Rear Drop Bays",
-                    "WideBaySizeLimit": "0"
+                    "WideBaySets": "Forward Drop Bays,Rear Drop Bays"
                 }
             },
             "defaults": {},
@@ -760,6 +765,11 @@
         }
     ],
     "changelog": [
+        {
+            "version": 5,
+            "date": "2026-12-26T04:47:21.843474500Z",
+            "notes": "NOLoadCompat 0.3.0: C-75 drop bays get full-bay racks of bombs, AGMs and anti-ship missiles (e.g. 384 Atlatls); lasers rebuilt on each aircraft's own laser model; no more internal racks clipping through wing pylons (Estoc x6 etc.); IR-only heater bays; Tiny Instrument of Death and Centurion LEGACY racks removed. Ground Control: formation shape and radar ring settings."
+        },
         {
             "version": 4,
             "date": "2026-12-25T20:05:18.485231800Z",
