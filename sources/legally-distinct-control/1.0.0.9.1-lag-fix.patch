@@ -1,0 +1,476 @@
+From 6f7867dc575fd1fc8d484234860af5dd38ecb76a Mon Sep 17 00:00:00 2001
+From: Hekmoo <hekmo@protonmail.com>
+Date: Sat, 26 Dec 2026 17:18:20 -0500
+Subject: [PATCH] Stop the 5 s research freeze and the startup preload error
+ flood
+
+- Research signals check: one shared scene pass (CommanderSceneSweep) instead of ~9 FindObjectsOfType calls, then one refresh step per frame. Measured on Escalation (~1,150 units): ~240 ms freeze every 5 s once ALL FEATURES are unlocked.
+- RollDecoys: walk UnitRegistry.allUnits for missiles instead of a whole-scene search every second.
+- CommanderNetwork.Manager: null until the menu has preloaded the network manager; IsGuest/TickPersistent no longer log ~1,300 'not preloaded' errors per launch (Blueprinter error-flood popup).
+---
+ Core/CommanderNetwork.cs                   |  20 ++--
+ Economy/CommanderEconomyService.cs         |   2 +
+ Economy/CommanderEconomyServiceResearch.cs | 112 ++++++++++++++++++---
+ Economy/CommanderResearchCarrier.cs        |  21 +++-
+ Economy/CommanderResearchMagazines.cs      |   8 +-
+ Economy/CommanderResearchNaval.cs          |  13 ++-
+ Economy/CommanderResearchSupply.cs         |   8 +-
+ Economy/CommanderSceneSweep.cs             |  82 +++++++++++++++
+ 8 files changed, 236 insertions(+), 30 deletions(-)
+ create mode 100644 Economy/CommanderSceneSweep.cs
+
+diff --git a/Core/CommanderNetwork.cs b/Core/CommanderNetwork.cs
+index b85706e..50043b3 100644
+--- a/Core/CommanderNetwork.cs
++++ b/Core/CommanderNetwork.cs
+@@ -122,12 +122,20 @@ internal sealed class CommanderNetwork : ICommanderTickPersistent
+     /// <summary>True on the host while it is carrying out a guest's request.</summary>
+     internal static bool IsHandlingGuest => Sender != null;
+ 
++    /// <summary>
++    /// The game's network manager, or null until the main menu has preloaded it. The services tick from
++    /// the first frame, and reading <c>NetworkManagerNuclearOption.i</c> before the preload logs an error
++    /// every time (about 1,300 at each launch, which set off Blueprinter's error-flood warning).
++    /// </summary>
++    internal static NetworkManagerNuclearOption? Manager =>
++        NetworkManagerNuclearOption.IsLoaded ? NetworkManagerNuclearOption.i : null;
++
+     /// <summary>A client in someone else's match: its commander clicks have to go to the host.</summary>
+     internal static bool IsGuest
+     {
+         get
+         {
+-            NetworkManagerNuclearOption? manager = NetworkManagerNuclearOption.i;
++            NetworkManagerNuclearOption? manager = Manager;
+             return manager != null
+                 && manager.Client != null
+                 && manager.Client.Active
+@@ -169,7 +177,7 @@ internal sealed class CommanderNetwork : ICommanderTickPersistent
+     {
+         get
+         {
+-            NetworkServer? server = NetworkManagerNuclearOption.i?.Server;
++            NetworkServer? server = Manager?.Server;
+             if (server == null || !server.Active)
+             {
+                 return false;
+@@ -198,7 +206,7 @@ internal sealed class CommanderNetwork : ICommanderTickPersistent
+     public void TickPersistent()
+     {
+         FlushDestinations();
+-        NetworkManagerNuclearOption? manager = NetworkManagerNuclearOption.i;
++        NetworkManagerNuclearOption? manager = Manager;
+         if (!registered || manager == null)
+         {
+             return;
+@@ -478,7 +486,7 @@ internal sealed class CommanderNetwork : ICommanderTickPersistent
+     /// </summary>
+     internal static void SendToFaction(FactionHQ hq, string verb, params string[] args)
+     {
+-        NetworkServer? server = NetworkManagerNuclearOption.i?.Server;
++        NetworkServer? server = Manager?.Server;
+         if (server == null || !server.Active)
+         {
+             return;
+@@ -766,7 +774,7 @@ internal sealed class CommanderNetwork : ICommanderTickPersistent
+     /// <summary>Sends one payload from a guest to the host, split if it is over the wire limit.</summary>
+     private static void SendToHost(string text)
+     {
+-        NetworkClient? client = NetworkManagerNuclearOption.i?.Client;
++        NetworkClient? client = Manager?.Client;
+         if (client != null)
+         {
+             SendPieces(text, piece => client.Send(new CommanderNetMessage { Text = piece }));
+@@ -1106,7 +1114,7 @@ internal sealed class CommanderNetwork : ICommanderTickPersistent
+ 
+     private static FactionHQ? GetDedicatedStandIn()
+     {
+-        NetworkManagerNuclearOption? manager = NetworkManagerNuclearOption.i;
++        NetworkManagerNuclearOption? manager = Manager;
+         if (ActingHq != null || manager?.Server == null || !manager.Server.Active)
+         {
+             return null;
+diff --git a/Economy/CommanderEconomyService.cs b/Economy/CommanderEconomyService.cs
+index 7e1f329..86911a3 100644
+--- a/Economy/CommanderEconomyService.cs
++++ b/Economy/CommanderEconomyService.cs
+@@ -337,6 +337,8 @@ internal sealed partial class CommanderEconomyService
+         enemyFactoryOptions.Clear();
+         dockLevels.Clear();
+         ResetResearch();
++        signalsStage = -1;
++        CommanderSceneSweep.Clear();
+         friendlyFactories.Clear();
+         friendlyMines.Clear();
+         friendlyDocks.Clear();
+diff --git a/Economy/CommanderEconomyServiceResearch.cs b/Economy/CommanderEconomyServiceResearch.cs
+index f297d42..d7f64de 100644
+--- a/Economy/CommanderEconomyServiceResearch.cs
++++ b/Economy/CommanderEconomyServiceResearch.cs
+@@ -624,6 +624,9 @@ internal sealed partial class CommanderEconomyService
+     private BuildingDefinition? labPictureSource;
+     private float nextSignalsCheckAt;
+ 
++    /// <summary>Next step of the signals check (see <see cref="RunSignalsStage"/>), or -1 when no check is running.</summary>
++    private int signalsStage = -1;
++
+     /// <summary>Research is on for this match: GC RTS Settings, on by default.</summary>
+     internal static bool ResearchEnabled => CommanderSettings.ResearchEnabled;
+ 
+@@ -1239,22 +1242,23 @@ internal sealed partial class CommanderEconomyService
+     private void TickResearch()
+     {
+         // Every peer: a guest flies its own aircraft, so its batteries are its own to grow.
+-        if (ResearchEnabled && CommanderScheduler.IsDue(ref nextSignalsCheckAt, SignalsCheckSeconds))
+-        {
+-            RefreshSensors();
+-            RefreshMagazines();
+-            RefreshAirframes();
+-            RefreshAirTechs();
+-            RefreshBuilderSpeeds();
+-            RefreshShipSpeeds();
+-            RefreshShipVisibility();
+-            RefreshTransportLoads();
+-            RepairTendedShips();
+-            if (!CommanderNetwork.IsGuest)
++        if (!ResearchEnabled)
++        {
++            if (signalsStage >= 0)
+             {
+-                RearmTendedShips();
++                signalsStage = -1;
++                CommanderSceneSweep.Clear();
+             }
+         }
++        else if (signalsStage < 0 && CommanderScheduler.IsDueHeavy(ref nextSignalsCheckAt, SignalsCheckSeconds))
++        {
++            CommanderSceneSweep.Capture();
++            signalsStage = 0;
++        }
++        else if (signalsStage >= 0)
++        {
++            RunSignalsStage();
++        }
+ 
+         if (!CommanderNetwork.IsGuest)
+         {
+@@ -1342,6 +1346,64 @@ internal sealed partial class CommanderEconomyService
+         }
+     }
+ 
++    /// <summary>
++    /// One step of the signals check per frame, in the original order, starting the frame after
++    /// <see cref="CommanderSceneSweep.Capture"/>, so no frame pays for the whole check. The stage
++    /// advances before the step runs, so a step that throws is not retried.
++    /// </summary>
++    private void RunSignalsStage()
++    {
++        int stage = signalsStage++;
++        try
++        {
++            switch (stage)
++            {
++                case 0:
++                    RefreshSensors();
++                    break;
++                case 1:
++                    RefreshMagazines();
++                    break;
++                case 2:
++                    RefreshAirframes();
++                    break;
++                case 3:
++                    RefreshAirTechs();
++                    break;
++                case 4:
++                    RefreshBuilderSpeeds();
++                    break;
++                case 5:
++                    RefreshShipSpeeds();
++                    break;
++                case 6:
++                    RefreshShipVisibility();
++                    break;
++                case 7:
++                    RefreshTransportLoads();
++                    break;
++                case 8:
++                    RepairTendedShips();
++                    break;
++                case 9:
++                    if (!CommanderNetwork.IsGuest)
++                    {
++                        RearmTendedShips();
++                    }
++
++                    break;
++            }
++        }
++        finally
++        {
++            if (stage >= 9)
++            {
++                signalsStage = -1;
++                CommanderSceneSweep.Clear();
++            }
++        }
++    }
++
+     /// <summary>
+     /// Engineer Vehicles on every repair vehicle, Gas Turbines on tanks and Uprated Engines on APCs: its top speeds, and the copy the game's drive job
+     /// took of them when it spawned. Each one's own speeds are kept, so one that changes hands goes back.
+@@ -1358,8 +1420,14 @@ internal sealed partial class CommanderEconomyService
+             }
+         }
+ 
+-        foreach (GroundVehicle vehicle in Object.FindObjectsOfType<GroundVehicle>())
++        // From the signals check's shared scene pass (CommanderSceneSweep).
++        foreach (GroundVehicle vehicle in CommanderSceneSweep.GroundVehicles)
+         {
++            if (vehicle == null)
++            {
++                continue;
++            }
++
+             if (vehicle.disabled || SpeedFactor(vehicle) is not float factor)
+             {
+                 continue;
+@@ -1417,8 +1485,14 @@ internal sealed partial class CommanderEconomyService
+             }
+         }
+ 
+-        foreach (TargetDetector detector in Object.FindObjectsOfType<TargetDetector>())
++        // From the signals check's shared scene pass (CommanderSceneSweep).
++        foreach (TargetDetector detector in CommanderSceneSweep.Detectors)
+         {
++            if (detector == null)
++            {
++                continue;
++            }
++
+             Unit owner = detector.GetAttachedUnit();
+             FactionHQ? hq = owner != null ? owner.NetworkHQ : null;
+             float radar = RadarFactor(hq) * (owner is Ship ? GetResearchFactor(hq, CommanderTech.NavalSearchRadar) : 1f);
+@@ -1443,8 +1517,14 @@ internal sealed partial class CommanderEconomyService
+             MagnificationRef(detector) = own.Magnification * visual;
+         }
+ 
+-        foreach (PowerSupply supply in Object.FindObjectsOfType<PowerSupply>())
++        // From the signals check's shared scene pass (CommanderSceneSweep).
++        foreach (PowerSupply supply in CommanderSceneSweep.Batteries)
+         {
++            if (supply == null)
++            {
++                continue;
++            }
++
+             Unit owner = supply.GetComponentInParent<Unit>();
+             float factor = owner == null ? 1f : BatteryFactor(owner);
+             if (!boostedBatteries.TryGetValue(supply, out float own))
+diff --git a/Economy/CommanderResearchCarrier.cs b/Economy/CommanderResearchCarrier.cs
+index c71e90e..1e26b50 100644
+--- a/Economy/CommanderResearchCarrier.cs
++++ b/Economy/CommanderResearchCarrier.cs
+@@ -67,11 +67,19 @@ internal sealed partial class CommanderEconomyService
+         return IsSeaBaseSite(hq, at) ? SeaBaseBuildFactor : 1f;
+     }
+ 
+-    /// <summary>The ships Fleet Tender works on now: alive, with the tech, near a carrier of their own.</summary>
++    /// <summary>
++    /// The ships Fleet Tender works on now: alive, with the tech, near a carrier of their own. From
++    /// the signals check's shared scene pass (CommanderSceneSweep).
++    /// </summary>
+     private static IEnumerable<Ship> TendedShips()
+     {
+-        foreach (Ship ship in Object.FindObjectsOfType<Ship>())
++        foreach (Ship ship in CommanderSceneSweep.Ships)
+         {
++            if (ship == null)
++            {
++                continue;
++            }
++
+             FactionHQ? hq = ship.NetworkHQ;
+             if (!ship.disabled && HasTech(hq, CommanderTech.FleetTender) && IsNearCarrier(hq, ship.GlobalPosition()))
+             {
+@@ -168,8 +176,15 @@ internal sealed partial class CommanderEconomyService
+     private void RollDecoys()
+     {
+         decoyRolled.RemoveWhere(m => m == null || m.disabled);
+-        foreach (Missile missile in Object.FindObjectsOfType<Missile>())
++        // The game's unit registry instead of a whole-scene search every second.
++        List<Unit> allUnits = UnitRegistry.allUnits;
++        for (int i = 0; i < allUnits.Count; i++)
+         {
++            if (allUnits[i] is not Missile missile)
++            {
++                continue;
++            }
++
+             if (missile.disabled || !decoyRolled.Add(missile))
+             {
+                 continue;
+diff --git a/Economy/CommanderResearchMagazines.cs b/Economy/CommanderResearchMagazines.cs
+index c80c1ba..9ce816d 100644
+--- a/Economy/CommanderResearchMagazines.cs
++++ b/Economy/CommanderResearchMagazines.cs
+@@ -87,8 +87,14 @@ internal sealed partial class CommanderEconomyService
+ 
+         PruneArmyWeapons();
+         PruneCooledGuns();
+-        foreach (Weapon weapon in Object.FindObjectsOfType<Weapon>())
++        // From the signals check's shared scene pass (CommanderSceneSweep).
++        foreach (Weapon weapon in CommanderSceneSweep.Weapons)
+         {
++            if (weapon == null)
++            {
++                continue;
++            }
++
+             Unit unit = weapon.attachedUnit;
+             if (weapon is Laser laser && unit != null)
+             {
+diff --git a/Economy/CommanderResearchNaval.cs b/Economy/CommanderResearchNaval.cs
+index 463bbc8..0f12893 100644
+--- a/Economy/CommanderResearchNaval.cs
++++ b/Economy/CommanderResearchNaval.cs
+@@ -82,8 +82,14 @@ internal sealed partial class CommanderEconomyService
+             }
+         }
+ 
+-        foreach (ShipPropulsion propulsion in Object.FindObjectsOfType<ShipPropulsion>())
++        // From the signals check's shared scene pass (CommanderSceneSweep).
++        foreach (ShipPropulsion propulsion in CommanderSceneSweep.Propulsion)
+         {
++            if (propulsion == null)
++            {
++                continue;
++            }
++
+             Ship ship = PropulsionShipRef(propulsion);
+             if (ship == null || ship.disabled || PropulsionThrustRef(propulsion) == 0f)
+             {
+@@ -124,9 +130,10 @@ internal sealed partial class CommanderEconomyService
+             }
+         }
+ 
+-        foreach (Ship ship in Object.FindObjectsOfType<Ship>())
++        // From the signals check's shared scene pass (CommanderSceneSweep).
++        foreach (Ship ship in CommanderSceneSweep.Ships)
+         {
+-            if (ship.definition == null)
++            if (ship == null || ship.definition == null)
+             {
+                 continue;
+             }
+diff --git a/Economy/CommanderResearchSupply.cs b/Economy/CommanderResearchSupply.cs
+index 4c24c1e..d8ee6a5 100644
+--- a/Economy/CommanderResearchSupply.cs
++++ b/Economy/CommanderResearchSupply.cs
+@@ -52,8 +52,14 @@ internal sealed partial class CommanderEconomyService
+             }
+         }
+ 
+-        foreach (Rearmer rearmer in Object.FindObjectsOfType<Rearmer>())
++        // From the signals check's shared scene pass (CommanderSceneSweep).
++        foreach (Rearmer rearmer in CommanderSceneSweep.Rearmers)
+         {
++            if (rearmer == null)
++            {
++                continue;
++            }
++
+             Unit unit = rearmer.attachedUnit;
+             if (!IsSupplyTransport(unit) || unit.disabled)
+             {
+diff --git a/Economy/CommanderSceneSweep.cs b/Economy/CommanderSceneSweep.cs
+new file mode 100644
+index 0000000..6ee9b72
+--- /dev/null
++++ b/Economy/CommanderSceneSweep.cs
+@@ -0,0 +1,82 @@
++using System.Collections.Generic;
++using UnityEngine;
++
++namespace GroundControlRts;
++
++/// <summary>
++/// One whole-scene pass for the research signals check, replacing the ~9
++/// <c>FindObjectsOfType</c> searches it used to run in a single frame.
++/// </summary>
++/// <remarks>
++/// The signals check captures the scene once (<see cref="Capture"/>) and the refresh steps read
++/// these lists over the following frames. The capture frame does no refresh work, so no frame
++/// pays for the whole check.
++/// </remarks>
++internal static class CommanderSceneSweep
++{
++    internal static readonly List<TargetDetector> Detectors = new();
++    internal static readonly List<PowerSupply> Batteries = new();
++    internal static readonly List<Weapon> Weapons = new();
++    internal static readonly List<GroundVehicle> GroundVehicles = new();
++    internal static readonly List<ShipPropulsion> Propulsion = new();
++    internal static readonly List<Ship> Ships = new();
++    internal static readonly List<Rearmer> Rearmers = new();
++
++    /// <summary>
++    /// Clears every list, then does one whole-scene search of active objects and sorts each
++    /// object into every list whose type it is.
++    /// </summary>
++    internal static void Capture()
++    {
++        Clear();
++        foreach (MonoBehaviour behaviour in Object.FindObjectsByType<MonoBehaviour>(FindObjectsSortMode.None))
++        {
++            if (behaviour is TargetDetector detector)
++            {
++                Detectors.Add(detector);
++            }
++
++            if (behaviour is PowerSupply battery)
++            {
++                Batteries.Add(battery);
++            }
++
++            if (behaviour is Weapon weapon)
++            {
++                Weapons.Add(weapon);
++            }
++
++            if (behaviour is GroundVehicle groundVehicle)
++            {
++                GroundVehicles.Add(groundVehicle);
++            }
++
++            if (behaviour is ShipPropulsion propulsion)
++            {
++                Propulsion.Add(propulsion);
++            }
++
++            if (behaviour is Ship ship)
++            {
++                Ships.Add(ship);
++            }
++
++            if (behaviour is Rearmer rearmer)
++            {
++                Rearmers.Add(rearmer);
++            }
++        }
++    }
++
++    /// <summary>Clears every list, dropping references to scene objects between checks and on session reset.</summary>
++    internal static void Clear()
++    {
++        Detectors.Clear();
++        Batteries.Clear();
++        Weapons.Clear();
++        GroundVehicles.Clear();
++        Propulsion.Clear();
++        Ships.Clear();
++        Rearmers.Clear();
++    }
++}
+-- 
+2.47.1.windows.2
+

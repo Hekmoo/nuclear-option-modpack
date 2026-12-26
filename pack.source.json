@@ -164,6 +164,9 @@
   ],
   "excludeMods": [
     "diag.frameprof",
-    "diag.loadoutsmoke"
+    "diag.loadoutsmoke",
+    "diag.wraithrecorder",
+    "nvega.si32wraith",
+    "gen_groundex1"
   ]
 }
