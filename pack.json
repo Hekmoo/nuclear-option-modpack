@@ -416,31 +416,31 @@
             "files": [
                 {
                     "path": "legally-distinct-control/Ground Control Champions GOD.json",
-                    "url": "files/legally-distinct-control/legally-distinct-control/Ground Control Champions GOD.json",
+                    "url": "files/legally-distinct-control/legally-distinct-control/Ground%20Control%20Champions%20GOD.json",
                     "sha256": "31cb3846ec375f3d240cf70fec2463ff24a9433f0ff6d4452741a117080e037f",
                     "size": 14991
                 },
                 {
                     "path": "legally-distinct-control/Ground Control Champions.json",
-                    "url": "files/legally-distinct-control/legally-distinct-control/Ground Control Champions.json",
+                    "url": "files/legally-distinct-control/legally-distinct-control/Ground%20Control%20Champions.json",
                     "sha256": "2e40ed1fc262c203ab68f8103e60c0a69a4298fc267398d74096f8218820a25d",
                     "size": 14957
                 },
                 {
                     "path": "legally-distinct-control/Ground Control Duel.json",
-                    "url": "files/legally-distinct-control/legally-distinct-control/Ground Control Duel.json",
+                    "url": "files/legally-distinct-control/legally-distinct-control/Ground%20Control%20Duel.json",
                     "sha256": "782f171f305bf2e46c688b45f8027d255c503ea77892ad8d1597778934c2631d",
                     "size": 19718
                 },
                 {
                     "path": "legally-distinct-control/Ground Control Team Duel.json",
-                    "url": "files/legally-distinct-control/legally-distinct-control/Ground Control Team Duel.json",
+                    "url": "files/legally-distinct-control/legally-distinct-control/Ground%20Control%20Team%20Duel.json",
                     "sha256": "4d5d354c7347944b8a5bd25bb94550b1407e5fb5d63e8b750faa45f203707b0f",
                     "size": 57328
                 },
                 {
                     "path": "legally-distinct-control/Ground Control Tutorial.json",
-                    "url": "files/legally-distinct-control/legally-distinct-control/Ground Control Tutorial.json",
+                    "url": "files/legally-distinct-control/legally-distinct-control/Ground%20Control%20Tutorial.json",
                     "sha256": "9e0c46a1cd6d737bce7cc27cc91d971db9a25125dc5f72caf75e9ced8cedc2c8",
                     "size": 18449
                 },
@@ -458,13 +458,13 @@
                 },
                 {
                     "path": "legally-distinct-control/legally-distinct-control Inland.json",
-                    "url": "files/legally-distinct-control/legally-distinct-control/legally-distinct-control Inland.json",
+                    "url": "files/legally-distinct-control/legally-distinct-control/legally-distinct-control%20Inland.json",
                     "sha256": "daa128f30f167f13503ac8dd7ffd7db9735f75822fe1d6aeb37e40046fdc21d7",
                     "size": 7438
                 },
                 {
                     "path": "legally-distinct-control/legally-distinct-control Islands.json",
-                    "url": "files/legally-distinct-control/legally-distinct-control/legally-distinct-control Islands.json",
+                    "url": "files/legally-distinct-control/legally-distinct-control/legally-distinct-control%20Islands.json",
                     "sha256": "6090edc212556d53b0108bae3145d33a0d92bd01f708725751c996d76b830c47",
                     "size": 11754
                 },
