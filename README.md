@@ -23,5 +23,6 @@ The pack pins every mod version, installs mods from the NOMNOM registry (each mo
 | Mod | What | Release | Licence |
 |---|---|---|---|
 | FS85C.Bullshark 1.3.1 | FS-85C Bullshark aircraft | https://github.com/deworadityapanji-ai/FS85C-Bullshark/releases/tag/v1.3.1 | Re-uploading not allowed, so it is linked |
+| nvega.si32wraith 1.0.1 | SI-32 Wraith, a Mach 3 stealth interceptor (100% made by AI) | https://gitlab.com/nuclear-option-mods/si32-wraith/-/releases/v1.0.1 | MIT |
 
 legally-distinct-control uses the same plugin id as the original Ground Control (RTS) (`com.groundcontrol.rts`, same config file). Do not install both; the pack's exclusive mode moves the original out of `plugins/`.

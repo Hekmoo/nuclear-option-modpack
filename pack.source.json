@@ -55,9 +55,13 @@
     "com.nvega.noloadcompat.cfg|Rules|WideBayAircraft",
     "com.nvega.noloadcompat.cfg|Rules|WideBaySets",
     "com.nvega.noloadcompat.cfg|Rules|WideBayMassLimit",
-    "com.nvega.noloadcompat.cfg|Rules|WideBaySetLimits"
+    "com.nvega.noloadcompat.cfg|Rules|WideBaySetLimits",
+    "com.nvega.noloadcompat.cfg|Rules|FighterBayAircraft",
+    "com.nvega.noloadcompat.cfg|Rules|FighterBayMinStrikeSpeed"
   ],
   "excludeKeys": [
+    "com.groundcontrol.rts.cfg|UI|AirWindowZoomCleared",
+    "com.groundcontrol.rts.cfg|UI|WindowSizes",
     "c75.mothership.cfg|Orders|WheelKey",
     "com.groundcontrol.rts.cfg|Keybinds|PrimaryAction",
     "com.groundcontrol.rts.cfg|Keybinds|SecondaryAction",
@@ -165,8 +169,6 @@
   "excludeMods": [
     "diag.frameprof",
     "diag.loadoutsmoke",
-    "diag.wraithrecorder",
-    "nvega.si32wraith",
     "gen_groundex1"
   ]
 }
