@@ -22,7 +22,7 @@ Everyone in the formation needs this mod; the server does not. Only friendly pla
 - Joining only makes you a member; you keep flying yourself. **Engage the autopilot** and it flies your slot.
 - **Move the stick or the throttle** and you have the whole aircraft at once, without a menu. Engage again to go back to the slot.
   An incoming missile does the same (can be switched off, like the stick threshold, in Configuration Manager).
-- To keep up, the autopilot may use afterburner and airbrake in formation. Lead gently: no aircraft follows a full brake or a hard combat turn at once.
+- To keep up, the autopilot may use afterburner and airbrake in formation. It pulls as hard as the lead does, up to what the aircraft and the pilot can take. It cannot catch a lead at full throttle in the same aircraft: leave some power for the wingmen.
 - If the lead is shot down or disconnects, the first wingman still flying takes over.
 - A key for break/leave can be set in Configuration Manager; there is none by default.
 

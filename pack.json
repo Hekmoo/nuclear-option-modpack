@@ -2,9 +2,9 @@
     "schema": 1,
     "id": "nuclear-option-modpack",
     "name": "Nvega's Nuclear Option pack",
-    "version": 8,
+    "version": 9,
     "gameVersion": null,
-    "published": "2026-12-29T04:04:44.448584600Z",
+    "published": "2026-12-29T04:44:06.088139100Z",
     "exclusive": true,
     "mods": [
         {
@@ -530,7 +530,7 @@
         {
             "id": "nvega.noautopilotui",
             "source": "files",
-            "version": "0.2.1",
+            "version": "0.2.2",
             "enabled": true,
             "extends": null,
             "files": [
@@ -543,14 +543,14 @@
                 {
                     "path": "NOAutopilotUI.dll",
                     "url": "files/nvega.noautopilotui/NOAutopilotUI.dll",
-                    "sha256": "41fec064a0f61d069c3d7862285b26084c85c0dbbc5cbcb42b3e94b8fb91e9f9",
-                    "size": 99840
+                    "sha256": "169c9d170611d6a4d4e20ad5802a7fe981aaf0d7f7781f63a12e8a0d6436474c",
+                    "size": 101376
                 },
                 {
                     "path": "README.md",
                     "url": "files/nvega.noautopilotui/README.md",
-                    "sha256": "12076fe048d9a7bcf1946e6473edd3db362f9f6c5258c4a36b66072f05f81bee",
-                    "size": 3956
+                    "sha256": "02cc22141adbb7a771887b893146d334e7261678eee88f62c43b7eca0307d13f",
+                    "size": 4058
                 }
             ],
             "archive": null
@@ -897,6 +897,11 @@
         }
     ],
     "changelog": [
+        {
+            "version": 9,
+            "date": "2026-12-29T04:44:06.088139100Z",
+            "notes": "Formation flying rebuilt (NOAutopilot UI 0.2.2): the autopilot now turns, climbs and dives as hard as the lead, and no longer swings out when you engage it. Leads: leave your wingmen some power. Everyone must sync."
+        },
         {
             "version": 8,
             "date": "2026-12-29T04:04:44.448584600Z",
