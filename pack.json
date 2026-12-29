@@ -2,9 +2,9 @@
     "schema": 1,
     "id": "nuclear-option-modpack",
     "name": "Nvega's Nuclear Option pack",
-    "version": 7,
+    "version": 8,
     "gameVersion": null,
-    "published": "2026-12-29T02:59:43.586949400Z",
+    "published": "2026-12-29T04:04:44.448584600Z",
     "exclusive": true,
     "mods": [
         {
@@ -530,7 +530,7 @@
         {
             "id": "nvega.noautopilotui",
             "source": "files",
-            "version": "0.2.0",
+            "version": "0.2.1",
             "enabled": true,
             "extends": null,
             "files": [
@@ -543,14 +543,14 @@
                 {
                     "path": "NOAutopilotUI.dll",
                     "url": "files/nvega.noautopilotui/NOAutopilotUI.dll",
-                    "sha256": "7a500a81a7ca4b265f2f72d4f690e79109eee4903bd04ee1a962d2fc03295e2e",
-                    "size": 97792
+                    "sha256": "41fec064a0f61d069c3d7862285b26084c85c0dbbc5cbcb42b3e94b8fb91e9f9",
+                    "size": 99840
                 },
                 {
                     "path": "README.md",
                     "url": "files/nvega.noautopilotui/README.md",
-                    "sha256": "800b66d27e52f32bae50d3c79b204b87ca1d6437783d1fe362c987c7eca793fd",
-                    "size": 3678
+                    "sha256": "12076fe048d9a7bcf1946e6473edd3db362f9f6c5258c4a36b66072f05f81bee",
+                    "size": 3956
                 }
             ],
             "archive": null
@@ -897,6 +897,11 @@
         }
     ],
     "changelog": [
+        {
+            "version": 8,
+            "date": "2026-12-29T04:04:44.448584600Z",
+            "notes": "Formation flying fixed (NOAutopilot UI 0.2.1): joining no longer takes control, engage the autopilot to fly your slot, and move the stick or throttle to take over at once. Your throttle works again after leaving. Wingmen use afterburner and airbrakes to keep up. Everyone must sync: older versions can't fly formation with this one."
+        },
         {
             "version": 7,
             "date": "2026-12-29T02:59:43.586949400Z",
