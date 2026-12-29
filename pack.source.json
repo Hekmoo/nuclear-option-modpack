@@ -169,6 +169,7 @@
   "excludeMods": [
     "diag.frameprof",
     "diag.loadoutsmoke",
-    "gen_groundex1"
+    "gen_groundex1",
+    "nvega.f22merlin"
   ]
 }

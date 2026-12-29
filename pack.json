@@ -2,9 +2,9 @@
     "schema": 1,
     "id": "nuclear-option-modpack",
     "name": "Nvega's Nuclear Option pack",
-    "version": 6,
+    "version": 7,
     "gameVersion": null,
-    "published": "2026-12-27T00:37:54.147167100Z",
+    "published": "2026-12-29T02:59:43.586949400Z",
     "exclusive": true,
     "mods": [
         {
@@ -23,6 +23,22 @@
             "enabled": true,
             "extends": null,
             "files": [],
+            "archive": null
+        },
+        {
+            "id": "Debrief",
+            "source": "files",
+            "version": "0.10.0",
+            "enabled": true,
+            "extends": null,
+            "files": [
+                {
+                    "path": "Debrief.dll",
+                    "url": "files/Debrief/Debrief.dll",
+                    "sha256": "bd356eb2065d7e7e29beb0ba4186d2f6ba856168944b0eb29e2399d50e0c412c",
+                    "size": 5198848
+                }
+            ],
             "archive": null
         },
         {
@@ -235,7 +251,7 @@
         {
             "id": "WyvernFlight",
             "source": "registry",
-            "version": "0.9.47",
+            "version": "0.9.48",
             "enabled": true,
             "extends": null,
             "files": [],
@@ -244,7 +260,7 @@
         {
             "id": "aryx.f16m",
             "source": "registry",
-            "version": "1.2.8",
+            "version": "1.2.9",
             "enabled": true,
             "extends": null,
             "files": [],
@@ -307,7 +323,7 @@
         {
             "id": "baanish-armory",
             "source": "registry",
-            "version": "0.8.1",
+            "version": "0.8.2",
             "enabled": true,
             "extends": null,
             "files": [],
@@ -316,7 +332,7 @@
         {
             "id": "baanish.centurion",
             "source": "registry",
-            "version": "0.5.3",
+            "version": "0.5.4",
             "enabled": true,
             "extends": null,
             "files": [],
@@ -381,9 +397,25 @@
             "archive": null
         },
         {
+            "id": "com.nvega.rapiddragon",
+            "source": "files",
+            "version": "0.2.0",
+            "enabled": true,
+            "extends": null,
+            "files": [
+                {
+                    "path": "RapidDragon.dll",
+                    "url": "files/com.nvega.rapiddragon/RapidDragon.dll",
+                    "sha256": "24715fb92daec63a243904f94ddd52ded44c7b5f770ff00638c17282bd49f0f3",
+                    "size": 4832256
+                }
+            ],
+            "archive": null
+        },
+        {
             "id": "evictor.a55b",
             "source": "registry",
-            "version": "1.0.6",
+            "version": "1.0.7",
             "enabled": true,
             "extends": null,
             "files": [],
@@ -392,7 +424,7 @@
         {
             "id": "jpt.groundunits",
             "source": "registry",
-            "version": "0.1.7",
+            "version": "0.1.8.3",
             "enabled": true,
             "extends": null,
             "files": [],
@@ -493,6 +525,34 @@
             "enabled": true,
             "extends": null,
             "files": [],
+            "archive": null
+        },
+        {
+            "id": "nvega.noautopilotui",
+            "source": "files",
+            "version": "0.2.0",
+            "enabled": true,
+            "extends": null,
+            "files": [
+                {
+                    "path": "LICENSE",
+                    "url": "files/nvega.noautopilotui/LICENSE",
+                    "sha256": "b97491a0718e97d86edc2d197bc6568f36969bd896007326995a2c9e92400caf",
+                    "size": 1258
+                },
+                {
+                    "path": "NOAutopilotUI.dll",
+                    "url": "files/nvega.noautopilotui/NOAutopilotUI.dll",
+                    "sha256": "7a500a81a7ca4b265f2f72d4f690e79109eee4903bd04ee1a962d2fc03295e2e",
+                    "size": 97792
+                },
+                {
+                    "path": "README.md",
+                    "url": "files/nvega.noautopilotui/README.md",
+                    "sha256": "800b66d27e52f32bae50d3c79b204b87ca1d6437783d1fe362c987c7eca793fd",
+                    "size": 3678
+                }
+            ],
             "archive": null
         },
         {
@@ -837,6 +897,11 @@
         }
     ],
     "changelog": [
+        {
+            "version": 7,
+            "date": "2026-12-29T02:59:43.586949400Z",
+            "notes": "Formation flying: NOAutopilot has a new F8 panel where you can start or join a formation (V, echelon, diamond) and the autopilot holds your slot. New: Rapid Dragon 0.2.0, cruise-missile pallets for the Chimera and C-75. New: Debrief 0.10.0, an in-game replay mode. Updates: Wyvern 0.9.48, F-16M 1.2.9, A-55B 1.0.7, Baanish Armory 0.8.2, Centurion 0.5.4, Ground Units 0.1.8.3. Everyone must sync before playing together."
+        },
         {
             "version": 6,
             "date": "2026-12-27T00:37:54.147167100Z",

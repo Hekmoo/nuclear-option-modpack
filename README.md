@@ -17,6 +17,9 @@ The pack pins every mod version, installs mods from the NOMNOM registry (each mo
 | MeridianWorks 1.3.35 | Meridian Works 1.2.2 ported to game 0.35 | https://github.com/mosdef31/NO-Meridian-Works | CC BY 4.0; credits in `files/MeridianWorks/ATTRIBUTION.md` |
 | MapMouseSelect 0.3.4.1 | Map Mouse Select 0.3.4 with the map-pan fix for game 0.35.4 | https://github.com/Metadorius/MapMouseSelect (commit 31a1481) | GPL-3.0; source changes in `sources/MapMouseSelect/` |
 | legally-distinct-control 1.0.0.9.1 | falcon256's unofficial port of Ground Control (RTS) to game 0.35 (1.0.0.9-preview) with a lag fix: no ~240 ms freeze every 5 s once all features are unlocked, no "not preloaded" error flood at startup. Based on Ground Control (RTS): https://github.com/simonsimme/Ground-Controll-RTS | https://github.com/falcon256/legally-distinct-control (tag v1.0.0.9-preview, commit ecb5581) | Ground Control (RTS) License: source-available, non-commercial; source changes and licence in `sources/legally-distinct-control/` |
+| nvega.noautopilotui 0.2.0 | NOAutopilot UI: control panel and HUD readout for NOAutopilot in the style of UI Plus, with formation flying (F8) | made for this pack | see `files/nvega.noautopilotui/LICENSE` |
+| com.nvega.rapiddragon 0.2.0 | Rapid Dragon: pallets of cruise missiles as cargo for the MC-260 Chimera and C-75 | made for this pack | - |
+| Debrief 0.10.0 | In-game replay mode, records on your own PC only | by its author, shared as a zip | no licence stated |
 
 ## Linked mods (downloaded from the author's own release)
 
