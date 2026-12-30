@@ -16,16 +16,24 @@ The pack pins every mod version, installs mods from the NOMNOM registry (each mo
 |---|---|---|---|
 | MeridianWorks 1.3.35 | Meridian Works 1.2.2 ported to game 0.35 | https://github.com/mosdef31/NO-Meridian-Works | CC BY 4.0; credits in `files/MeridianWorks/ATTRIBUTION.md` |
 | MapMouseSelect 0.3.4.1 | Map Mouse Select 0.3.4 with the map-pan fix for game 0.35.4 | https://github.com/Metadorius/MapMouseSelect (commit 31a1481) | GPL-3.0; source changes in `sources/MapMouseSelect/` |
-| legally-distinct-control 1.0.0.9.1 | falcon256's unofficial port of Ground Control (RTS) to game 0.35 (1.0.0.9-preview) with a lag fix: no ~240 ms freeze every 5 s once all features are unlocked, no "not preloaded" error flood at startup. Based on Ground Control (RTS): https://github.com/simonsimme/Ground-Controll-RTS | https://github.com/falcon256/legally-distinct-control (tag v1.0.0.9-preview, commit ecb5581) | Ground Control (RTS) License: source-available, non-commercial; source changes and licence in `sources/legally-distinct-control/` |
-| nvega.noautopilotui 0.2.0 | NOAutopilot UI: control panel and HUD readout for NOAutopilot in the style of UI Plus, with formation flying (F8) | made for this pack | see `files/nvega.noautopilotui/LICENSE` |
+| legally-distinct-control 1.0.0.9.2 | falcon256's unofficial port of Ground Control (RTS) to game 0.35 (1.0.0.9-preview) with a lag fix: no ~240 ms freeze every 5 s once all features are unlocked, no "not preloaded" error flood at startup, and the selection portrait is drawn once instead of every frame. Based on Ground Control (RTS): https://github.com/simonsimme/Ground-Controll-RTS | https://github.com/falcon256/legally-distinct-control (tag v1.0.0.9-preview, commit ecb5581) | Ground Control (RTS) License: source-available, non-commercial; source changes and licence in `sources/legally-distinct-control/` |
+| NuclearOption-Simple-Missile-Bomb-Tracker-and-Tac-Map-Trails 1.0.2.1 | Simple Missile & Bomb Tracker 1.0.2 with a stutter fix: it reads the game's unit list instead of searching the whole scene twice a second | https://github.com/HillMangYo/NuclearOption-_NuclearOption-Simple-Missile-Bomb-Tracker-and-Tac-Map-Trails (commit a2e5c23) | MIT; source change in `sources/MissileTracker/` |
+| nvega.noautopilotui 0.2.2 | NOAutopilot UI: control panel and HUD readout for NOAutopilot in the style of UI Plus, with formation flying (F8) | made for this pack | see `files/nvega.noautopilotui/LICENSE` |
 | com.nvega.rapiddragon 0.2.0 | Rapid Dragon: pallets of cruise missiles as cargo for the MC-260 Chimera and C-75 | made for this pack | - |
-| Debrief 0.10.0 | In-game replay mode, records on your own PC only | by its author, shared as a zip | no licence stated |
+| Debrief 0.15.1 | In-game replay mode, records on your own PC only | by its author, shared as a zip | no licence stated |
 
 ## Linked mods (downloaded from the author's own release)
 
 | Mod | What | Release | Licence |
 |---|---|---|---|
 | FS85C.Bullshark 1.3.1 | FS-85C Bullshark aircraft | https://github.com/deworadityapanji-ai/FS85C-Bullshark/releases/tag/v1.3.1 | Re-uploading not allowed, so it is linked |
-| nvega.si32wraith 1.0.1 | SI-32 Wraith, a Mach 3 stealth interceptor (100% made by AI) | https://gitlab.com/nuclear-option-mods/si32-wraith/-/releases/v1.0.1 | MIT |
+| BepInEx.ConfigurationManager 19.1 | In-game settings window for mods | https://github.com/BepInEx/BepInEx.ConfigurationManager/releases/tag/v19.1 | LGPL-3.0; linked because the registry only has 18.4.1 |
+| GamepadOverhaul 0.12.0 | Full controller support: map, target filters, wheels and menus | https://github.com/RAGessler/GamepadOverhaul/releases/tag/v0.12.0 | MIT; linked because the registry only has 0.11.0 |
+| nvega.si32wraith 1.0.3 | SI-32 Wraith, a Mach 3 stealth interceptor (100% made by AI) | https://gitlab.com/nuclear-option-mods/si32-wraith/-/releases/v1.0.3 | MIT |
+| nvega.f22merlin 0.2.2 | F-22 Merlin, a naval F-22 with swing wings (100% made by AI) | https://gitlab.com/nuclear-option-mods/f22-merlin/-/releases | MIT |
 
 legally-distinct-control uses the same plugin id as the original Ground Control (RTS) (`com.groundcontrol.rts`, same config file). Do not install both; the pack's exclusive mode moves the original out of `plugins/`.
+
+## Playing with a controller
+
+Gamepad Overhaul's menu navigation starts switched off, because it clashes with UI Plus's hangar and can cut your throttle while a mouse panel is open in flight. To use it, set `GamepadMenus = true` in `BepInEx/config/ragessler.gamepadoverhaul.cfg`; the pack won't change it back. Then set UI Plus's hangar list to Vanilla and switch off its weapon and livery pickers.

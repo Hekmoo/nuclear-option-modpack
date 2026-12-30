@@ -1,0 +1,20 @@
+diff --git a/SimpleMissileBombTracker/Tracking.cs b/SimpleMissileBombTracker/Tracking.cs
+index 83e6a46..73ee9d9 100644
+--- a/SimpleMissileBombTracker/Tracking.cs
++++ b/SimpleMissileBombTracker/Tracking.cs
+@@ -622,10 +622,12 @@ internal sealed class ShotTracker : MonoBehaviour
+             return;
+         }
+ 
+-        Missile[] missiles = UnityEngine.Object.FindObjectsOfType<Missile>();
+-        foreach (Missile missile in missiles)
++        // The game's own unit list: a whole-scene FindObjectsOfType took up to 17 ms twice a second.
++        List<Unit> units = UnitRegistry.allUnits;
++        for (int i = 0; i < units.Count; i++)
+         {
+-            if (missile == null ||
++            if (units[i] is not Missile missile ||
++                missile == null ||
+                 missile.disabled ||
+                 MarkerStore.ByMissile.ContainsKey(missile) ||
+                 !PlayerWeaponOwnership.IsFromLocalAircraft(
