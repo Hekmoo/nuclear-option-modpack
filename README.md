@@ -21,7 +21,7 @@ The pack pins every mod version, installs mods from the NOMNOM registry (each mo
 | nvega.noautopilotui 0.2.2 | NOAutopilot UI: control panel and HUD readout for NOAutopilot in the style of UI Plus, with formation flying (F8) | made for this pack | see `files/nvega.noautopilotui/LICENSE` |
 | com.nvega.rapiddragon 0.2.0 | Rapid Dragon: pallets of cruise missiles as cargo for the MC-260 Chimera and C-75 | made for this pack | - |
 | bote 1.5.5.1 | Boscali Ocean Training Exercise by MinecrackTyler and contributors: player ships. Unofficial 0.35 port, multiplayer untested | https://github.com/MinecrackTyler/BoscaliOceanTrainingExercise | MIT; see `files/bote/LICENSE.md` |
-| Debrief 0.15.1 | In-game replay mode, records on your own PC only | by its author, shared as a zip | no licence stated |
+| Debrief, always the newest pre-release | In-game replay mode, records on your own PC only. A GitHub Action (`.github/workflows/debrief.yml`) checks for a new version every 15 minutes and publishes a new pack version | https://github.com/bitrb0/Debrief | no licence stated |
 
 ## Linked mods (downloaded from the author's own release)
 
