@@ -35,10 +35,17 @@
     "ortiz.fieldcommand.cfg",
     "ortiz.missionpresets.cfg",
     "patty5.mercator.tanker.cfg",
+    "kuznia.arsenal.rules.cfg",
     "ragessler.gamepadoverhaul.cfg",
+    "sah10a.adder.rules.cfg",
+    "sah24.wildvepr.rules.cfg",
     "talamander.no.missilecam.cfg"
   ],
   "includeKeys": [
+    "kuznia.arsenal.rules.cfg|Modded aircraft|Enabled",
+    "kuznia.arsenal.rules.cfg|Modded aircraft|Without",
+    "sah10a.adder.rules.cfg|Weapons of other packs|Enabled",
+    "sah24.wildvepr.rules.cfg|Weapons of other packs|Enabled",
     "ragessler.gamepadoverhaul.cfg|Cockpit view|ClearWheels",
     "com.nvega.noloadcompat.cfg|General|Enabled",
     "com.nvega.noloadcompat.cfg|General|ReportOnly",
@@ -62,6 +69,7 @@
     "com.nvega.noloadcompat.cfg|Rules|FighterBayMinStrikeSpeed"
   ],
   "excludeKeys": [
+    "sah10a.adder.rules.cfg|Test|Flight recorder",
     "ragessler.gamepadoverhaul.cfg|Menus|GamepadMenus",
     "ragessler.gamepadoverhaul.cfg|Map|MoveSpeed",
     "ragessler.gamepadoverhaul.cfg|Map|SlowOverUnits",

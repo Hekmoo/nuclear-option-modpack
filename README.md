@@ -20,6 +20,7 @@ The pack pins every mod version, installs mods from the NOMNOM registry (each mo
 | NuclearOption-Simple-Missile-Bomb-Tracker-and-Tac-Map-Trails 1.0.2.1 | Simple Missile & Bomb Tracker 1.0.2 with a stutter fix: it reads the game's unit list instead of searching the whole scene twice a second | https://github.com/HillMangYo/NuclearOption-_NuclearOption-Simple-Missile-Bomb-Tracker-and-Tac-Map-Trails (commit a2e5c23) | MIT; source change in `sources/MissileTracker/` |
 | nvega.noautopilotui 0.2.2 | NOAutopilot UI: control panel and HUD readout for NOAutopilot in the style of UI Plus, with formation flying (F8) | made for this pack | see `files/nvega.noautopilotui/LICENSE` |
 | com.nvega.rapiddragon 0.2.0 | Rapid Dragon: pallets of cruise missiles as cargo for the MC-260 Chimera and C-75 | made for this pack | - |
+| bote 1.5.5.1 | Boscali Ocean Training Exercise by MinecrackTyler and contributors: player ships. Unofficial 0.35 port, multiplayer untested | https://github.com/MinecrackTyler/BoscaliOceanTrainingExercise | MIT; see `files/bote/LICENSE.md` |
 | Debrief 0.15.1 | In-game replay mode, records on your own PC only | by its author, shared as a zip | no licence stated |
 
 ## Linked mods (downloaded from the author's own release)
@@ -28,8 +29,8 @@ The pack pins every mod version, installs mods from the NOMNOM registry (each mo
 |---|---|---|---|
 | FS85C.Bullshark 1.3.1 | FS-85C Bullshark aircraft | https://github.com/deworadityapanji-ai/FS85C-Bullshark/releases/tag/v1.3.1 | Re-uploading not allowed, so it is linked |
 | BepInEx.ConfigurationManager 19.1 | In-game settings window for mods | https://github.com/BepInEx/BepInEx.ConfigurationManager/releases/tag/v19.1 | LGPL-3.0; linked because the registry only has 18.4.1 |
-| GamepadOverhaul 0.12.0 | Full controller support: map, target filters, wheels and menus | https://github.com/RAGessler/GamepadOverhaul/releases/tag/v0.12.0 | MIT; linked because the registry only has 0.11.0 |
-| nvega.si32wraith 1.0.3 | SI-32 Wraith, a Mach 3 stealth interceptor (100% made by AI) | https://gitlab.com/nuclear-option-mods/si32-wraith/-/releases/v1.0.3 | MIT |
+| baanish.centurion 0.5.5 | MRB-100 Centurion | https://github.com/baanish/MRB-100-Centurion/releases/tag/v0.5.5 | MIT; linked because the registry only had 0.5.4 |
+| nvega.si32wraith 1.1.0 | SI-32 Wraith stealth interceptor and its variant, the SR-32 Spectre spy plane (100% made by AI) | https://gitlab.com/nuclear-option-mods/si32-wraith/-/releases | MIT |
 | nvega.f22merlin 0.2.2 | F-22 Merlin, a naval F-22 with swing wings (100% made by AI) | https://gitlab.com/nuclear-option-mods/f22-merlin/-/releases | MIT |
 
 legally-distinct-control uses the same plugin id as the original Ground Control (RTS) (`com.groundcontrol.rts`, same config file). Do not install both; the pack's exclusive mode moves the original out of `plugins/`.

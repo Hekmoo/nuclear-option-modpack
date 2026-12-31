@@ -2,9 +2,9 @@
     "schema": 1,
     "id": "nuclear-option-modpack",
     "name": "Nvega's Nuclear Option pack",
-    "version": 10,
+    "version": 11,
     "gameVersion": null,
-    "published": "2026-12-30T18:14:23.258723Z",
+    "published": "2026-12-31T01:02:13.428526500Z",
     "exclusive": true,
     "mods": [
         {
@@ -62,17 +62,12 @@
         },
         {
             "id": "GamepadOverhaul",
-            "source": "archive",
+            "source": "registry",
             "version": "0.12.0",
             "enabled": true,
             "extends": null,
             "files": [],
-            "archive": {
-                "path": "GamepadOverhaul.dll",
-                "url": "https://github.com/RAGessler/GamepadOverhaul/releases/download/v0.12.0/GamepadOverhaul.dll",
-                "sha256": "4d7991840b1873ef4295f1ecaecd97b3a1eee9e22638edd983873f6d0e1da194",
-                "size": -1
-            }
+            "archive": null
         },
         {
             "id": "MapMouseSelect",
@@ -369,12 +364,17 @@
         },
         {
             "id": "baanish.centurion",
-            "source": "registry",
-            "version": "0.5.4",
+            "source": "archive",
+            "version": "0.5.5",
             "enabled": true,
             "extends": null,
             "files": [],
-            "archive": null
+            "archive": {
+                "path": "Centurion-v0.5.5-nomm.zip",
+                "url": "https://github.com/baanish/MRB-100-Centurion/releases/download/v0.5.5/Centurion-v0.5.5-nomm.zip",
+                "sha256": "a0510d4dde53b58e0ebcd83ec346a58ced8f5b3a21621bc178b2afb90a6c72f3",
+                "size": -1
+            }
         },
         {
             "id": "blacknight2u.f117a.nighthawk",
@@ -404,6 +404,37 @@
             "archive": null
         },
         {
+            "id": "bote",
+            "source": "files",
+            "version": "1.5.5.1",
+            "enabled": true,
+            "extends": null,
+            "files": [
+                {
+                    "path": "Bote.dll",
+                    "url": "files/bote/Bote.dll",
+                    "sha256": "2f436812887ea9afda40b183be9a58e93b0014828b5f00f8027f3c077b5b1ec5",
+                    "size": 13833728
+                },
+                {
+                    "path": "LICENSE.md",
+                    "url": "files/bote/LICENSE.md",
+                    "sha256": "fef3cd15b8f19be085ce5db082f8a4c2c0c04e3712fa7c2eccaa44cc8abd235d",
+                    "size": 1092
+                }
+            ],
+            "archive": null
+        },
+        {
+            "id": "cah621.behemoth",
+            "source": "registry",
+            "version": "0.1.12",
+            "enabled": true,
+            "extends": null,
+            "files": [],
+            "archive": null
+        },
+        {
             "id": "com.nikkorap.blueprinter",
             "source": "registry",
             "version": "2.2.2",
@@ -415,7 +446,7 @@
         {
             "id": "com.nvega.noloadcompat",
             "source": "files",
-            "version": "0.4.0",
+            "version": "0.4.1",
             "enabled": true,
             "extends": null,
             "files": [
@@ -428,8 +459,8 @@
                 {
                     "path": "NOLoadCompat.dll",
                     "url": "files/com.nvega.noloadcompat/NOLoadCompat.dll",
-                    "sha256": "6d8c5588cfece35d7556d5357cb969d6a1142bf930ed18154bb6949350d374b6",
-                    "size": 141312
+                    "sha256": "b7a7a2a833d491da0a6fbf5ae88170b74191da0a0e8ab86e60f8ca06fc623003",
+                    "size": 143872
                 }
             ],
             "archive": null
@@ -472,6 +503,15 @@
             "id": "kobalt.takecontrol",
             "source": "registry",
             "version": "0.1.0",
+            "enabled": true,
+            "extends": null,
+            "files": [],
+            "archive": null
+        },
+        {
+            "id": "kuznia.arsenal",
+            "source": "registry",
+            "version": "0.4.3",
             "enabled": true,
             "extends": null,
             "files": [],
@@ -610,14 +650,14 @@
         {
             "id": "nvega.si32wraith",
             "source": "archive",
-            "version": "1.0.3",
+            "version": "1.1.0",
             "enabled": true,
             "extends": null,
             "files": [],
             "archive": {
-                "path": "SI-32_Wraith_1.0.3.zip",
-                "url": "https://gitlab.com/api/v4/projects/90776423/packages/generic/si32-wraith/1.0.3/SI-32_Wraith_1.0.3.zip",
-                "sha256": "3aee63c713d711fcdb7a9d6faa2979052c33fb31a1b40e7019c3d4f0ff0cf84b",
+                "path": "SI-32_Wraith_1.1.0.zip",
+                "url": "https://gitlab.com/api/v4/projects/90776423/packages/generic/si32-wraith/1.1.0/SI-32_Wraith_1.1.0.zip",
+                "sha256": "79ecd48cacdbc52bd2fc1291071da8515b0b7939b005ac559fc36595513fc8fc",
                 "size": -1
             }
         },
@@ -625,6 +665,24 @@
             "id": "rykerindustries",
             "source": "registry",
             "version": "0.1.4",
+            "enabled": true,
+            "extends": null,
+            "files": [],
+            "archive": null
+        },
+        {
+            "id": "sah10a.adder",
+            "source": "registry",
+            "version": "0.0.22",
+            "enabled": true,
+            "extends": null,
+            "files": [],
+            "archive": null
+        },
+        {
+            "id": "sah24.wildvepr",
+            "source": "registry",
+            "version": "0.5.11",
             "enabled": true,
             "extends": null,
             "files": [],
@@ -772,10 +830,10 @@
                 },
                 "Rules": {
                     "Allow": "",
-                    "Deny": "",
+                    "Deny": "SR32_Spectre:*->*, SI32_Wraith:4->*, *:*->PB_VLS_ADMI, *:*->KZ_*, *:*->nlc_*_KZ_HAIL, *:*->nlc_*_KZ_PK6, *:*->nlc_*_KZ_DK5, *:*->nlc_*_KZ_AA9, Behemoth_BigVepr:*->*, SAH*:0->*, SAH*:*->*internal*, SAH*:*->NXA_*, SAH*:*->F117_*, SAH*:*->F85C_*, SAH*:*->P_MiniDrone1_*, SAH*:*->A55B_*, SAH*:*->gunpod_25mm_trainer, SAH*:*->*CruiseMissile*, SAH*:*->stryker_LCM1_*, SAH*:*->*eyeball_xl*, SAH*:*->*bombletdispenser*, SAH*:*->MeridianAGM57L_triple, SAH*:*->AGM_heavyx2, SAH*:*->AGM2_6Pod, SAH*:*->HW_*_double",
                     "FighterBayAircraft": "SI32_Wraith",
                     "FighterBayMinStrikeSpeed": "500",
-                    "NeverAdd": "SI32_,F22M_",
+                    "NeverAdd": "SI32_,SR32_,F22M_,Behemoth_,SAH10A_,SAH24_",
                     "Remove": "Aryx_NuclearSubmunition1*,*legacy*",
                     "WideBayAircraft": "CargoJet1,SI32_Wraith",
                     "WideBayMassLimit": "0",
@@ -940,6 +998,19 @@
             "sha256": null
         },
         {
+            "path": "kuznia.arsenal.rules.cfg",
+            "mode": "keys",
+            "set": {
+                "Modded aircraft": {
+                    "Enabled": "true",
+                    "Without": "SAH10A_Adder,F22_Merlin,SI32_Wraith,SR32_Spectre"
+                }
+            },
+            "defaults": {},
+            "url": null,
+            "sha256": null
+        },
+        {
             "path": "ragessler.gamepadoverhaul.cfg",
             "mode": "keys",
             "set": {
@@ -956,6 +1027,30 @@
             "sha256": null
         },
         {
+            "path": "sah10a.adder.rules.cfg",
+            "mode": "keys",
+            "set": {
+                "Weapons of other packs": {
+                    "Enabled": "true"
+                }
+            },
+            "defaults": {},
+            "url": null,
+            "sha256": null
+        },
+        {
+            "path": "sah24.wildvepr.rules.cfg",
+            "mode": "keys",
+            "set": {
+                "Weapons of other packs": {
+                    "Enabled": "true"
+                }
+            },
+            "defaults": {},
+            "url": null,
+            "sha256": null
+        },
+        {
             "path": "talamander.no.missilecam.cfg",
             "mode": "keys",
             "set": {},
@@ -965,6 +1060,11 @@
         }
     ],
     "changelog": [
+        {
+            "version": 11,
+            "date": "2026-12-31T01:02:13.428526500Z",
+            "notes": "New to try: ships you can sail yourself (BOTE, unofficial 0.35 port), three helicopters (CAH-621 Behemoth, SAH-10A Adder, SAH-24 Wild Vepr) and the Kuznia Arsenal weapon pack, whose weapons are also offered on other aircraft where they fit. SI-32 Wraith 1.1.0: new delta wing, more agile, Mach 2.5, and a belly laser that shoots down missiles by itself. New variant SR-32 Spectre: an unarmed four-engine spy plane; click the SI-32 tile or use UI Plus's list. MRB-100 Centurion 0.5.5. Not tested in multiplayer yet: BOTE's ships, the three helicopters, Kuznia's weapons, and the Wraith's laser and cameras. If something looks wrong, send BepInEx/LogOutput.log and Player.log from both PCs. BOTE: landing craft use helicopter controls for throttle, and the T/A-30 never launches from the two smaller carriers. Everyone must sync before playing together."
+        },
         {
             "version": 10,
             "date": "2026-12-30T18:14:23.258723Z",
