@@ -2,9 +2,10 @@
     "schema": 1,
     "id": "nuclear-option-modpack",
     "name": "Nvega's Nuclear Option pack",
-    "version": 13,
+    "version": 14,
+    "versionName": "13.1",
     "gameVersion": null,
-    "published": "2026-12-31T06:00:07Z",
+    "published": "2026-12-31T06:18:01Z",
     "exclusive": true,
     "mods": [
         {
@@ -32,19 +33,22 @@
         },
         {
             "id": "Debrief",
-            "source": "files",
+            "source": "archive",
             "version": "0.17.0",
             "enabled": true,
             "extends": null,
-            "files": [
-                {
-                    "path": "Debrief.dll",
-                    "url": "files/Debrief/0.17.0/Debrief.dll",
-                    "sha256": "6e2c83270ddba9ea0ca3693528383298ca4cf99ab84ac5fff861e3572c4ed1ef",
-                    "size": 5865472
-                }
-            ],
-            "archive": null
+            "files": [],
+            "archive": {
+                "path": "Debrief-0.17.0.zip",
+                "url": "https://github.com/bitrb0/Debrief/releases/download/v0.17.0/Debrief-0.17.0.zip",
+                "sha256": "67838f142e02d25f4bcdfa2954a2aba3aaae813219f7131fe68f6d34cbc6a16d",
+                "size": 4344497
+            },
+            "github": {
+                "repo": "bitrb0/Debrief",
+                "preRelease": true,
+                "asset": null
+            }
         },
         {
             "id": "FS85C.Bullshark",
@@ -1055,6 +1059,12 @@
         }
     ],
     "changelog": [
+        {
+            "version": 14,
+            "date": "2026-12-31T06:18:01Z",
+            "notes": "Debrief now comes straight from its author's newest GitHub release, pre-releases included. With NOMM Plus 5.7.0 you get new Debrief versions when NOMM Plus starts, without a new pack version. Older NOMM Plus versions stay on Debrief 0.17.0 and show this pack as v14.",
+            "versionName": "13.1"
+        },
         {
             "version": 13,
             "date": "2026-12-31T06:00:07Z",

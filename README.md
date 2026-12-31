@@ -8,7 +8,7 @@ A synced Nuclear Option modpack for **NOMM Plus** (a fork of NOMM with synced mo
 https://raw.githubusercontent.com/Hekmoo/nuclear-option-modpack/main/pack.json
 ```
 
-The pack pins every mod version, installs mods from the NOMNOM registry (each mod's own release), ships the files the registry doesn't have under `files/`, and sets the tracked BepInEx config values. Personal settings (keybinds, window positions, paths) are not tracked.
+The pack pins every mod version except the mods linked to a GitHub repository (they follow its newest release), installs mods from the NOMNOM registry (each mod's own release), ships the files the registry doesn't have under `files/`, and sets the tracked BepInEx config values. Personal settings (keybinds, window positions, paths) are not tracked.
 
 ## Files hosted here (not in the NOMNOM registry)
 
@@ -21,7 +21,6 @@ The pack pins every mod version, installs mods from the NOMNOM registry (each mo
 | nvega.noautopilotui 0.2.2 | NOAutopilot UI: control panel and HUD readout for NOAutopilot in the style of UI Plus, with formation flying (F8) | made for this pack | see `files/nvega.noautopilotui/LICENSE` |
 | com.nvega.rapiddragon 0.2.0 | Rapid Dragon: pallets of cruise missiles as cargo for the MC-260 Chimera and C-75 | made for this pack | - |
 | bote 1.5.5.1 | Boscali Ocean Training Exercise by MinecrackTyler and contributors: player ships. Unofficial 0.35 port, multiplayer untested | https://github.com/MinecrackTyler/BoscaliOceanTrainingExercise | MIT; see `files/bote/LICENSE.md` |
-| Debrief, always the newest pre-release | In-game replay mode, records on your own PC only. A GitHub Action (`.github/workflows/debrief.yml`) checks for a new version every 15 minutes and publishes a new pack version | https://github.com/bitrb0/Debrief | no licence stated |
 
 ## Linked mods (downloaded from the author's own release)
 
@@ -29,6 +28,7 @@ The pack pins every mod version, installs mods from the NOMNOM registry (each mo
 |---|---|---|---|
 | FS85C.Bullshark 1.3.1 | FS-85C Bullshark aircraft | https://github.com/deworadityapanji-ai/FS85C-Bullshark/releases/tag/v1.3.1 | Re-uploading not allowed, so it is linked |
 | BepInEx.ConfigurationManager 19.1 | In-game settings window for mods | https://github.com/BepInEx/BepInEx.ConfigurationManager/releases/tag/v19.1 | LGPL-3.0; linked because the registry only has 18.4.1 |
+| Debrief, always the newest release including pre-releases | In-game replay mode, records on your own PC only. NOMM Plus 5.7.0 and newer look up the newest release at every start and sync; older versions stay on the one stored in `pack.json` | https://github.com/bitrb0/Debrief/releases | no licence stated |
 | nvega.si32wraith 1.1.1 | SI-32 Wraith stealth interceptor and its variant, the SR-32 Spectre spy plane (100% made by AI) | https://gitlab.com/nuclear-option-mods/si32-wraith/-/releases | MIT |
 | nvega.f22merlin 0.2.2 | F-22 Merlin, a naval F-22 with swing wings (100% made by AI) | https://gitlab.com/nuclear-option-mods/f22-merlin/-/releases | MIT |
 

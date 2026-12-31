@@ -250,5 +250,12 @@
     "diag.frameprof",
     "diag.loadoutsmoke",
     "gen_groundex1"
-  ]
+  ],
+  "githubMods": {
+    "Debrief": {
+      "repo": "bitrb0/Debrief",
+      "preRelease": true,
+      "asset": null
+    }
+  }
 }
