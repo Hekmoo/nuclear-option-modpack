@@ -2,9 +2,9 @@
     "schema": 1,
     "id": "nuclear-option-modpack",
     "name": "Nvega's Nuclear Option pack",
-    "version": 12,
+    "version": 13,
     "gameVersion": null,
-    "published": "2026-12-31T04:01:29.633287700Z",
+    "published": "2026-12-31T06:00:07Z",
     "exclusive": true,
     "mods": [
         {
@@ -33,15 +33,15 @@
         {
             "id": "Debrief",
             "source": "files",
-            "version": "0.15.1",
+            "version": "0.17.0",
             "enabled": true,
             "extends": null,
             "files": [
                 {
                     "path": "Debrief.dll",
-                    "url": "files/Debrief/Debrief.dll",
-                    "sha256": "e2aaaa6c0be7499c383a1d176bfe425910e8aa78593384bef964626c8fb25b32",
-                    "size": 5709824
+                    "url": "files/Debrief/0.17.0/Debrief.dll",
+                    "sha256": "6e2c83270ddba9ea0ca3693528383298ca4cf99ab84ac5fff861e3572c4ed1ef",
+                    "size": 5865472
                 }
             ],
             "archive": null
@@ -1055,6 +1055,11 @@
         }
     ],
     "changelog": [
+        {
+            "version": 13,
+            "date": "2026-12-31T06:00:07Z",
+            "notes": "Debrief 0.17.0 (pre-release, updated automatically). What's new: https://github.com/bitrb0/Debrief/releases/tag/v0.17.0"
+        },
         {
             "version": 12,
             "date": "2026-12-31T04:01:29.633287700Z",
