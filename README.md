@@ -29,8 +29,7 @@ The pack pins every mod version, installs mods from the NOMNOM registry (each mo
 |---|---|---|---|
 | FS85C.Bullshark 1.3.1 | FS-85C Bullshark aircraft | https://github.com/deworadityapanji-ai/FS85C-Bullshark/releases/tag/v1.3.1 | Re-uploading not allowed, so it is linked |
 | BepInEx.ConfigurationManager 19.1 | In-game settings window for mods | https://github.com/BepInEx/BepInEx.ConfigurationManager/releases/tag/v19.1 | LGPL-3.0; linked because the registry only has 18.4.1 |
-| baanish.centurion 0.5.5 | MRB-100 Centurion | https://github.com/baanish/MRB-100-Centurion/releases/tag/v0.5.5 | MIT; linked because the registry only had 0.5.4 |
-| nvega.si32wraith 1.1.0 | SI-32 Wraith stealth interceptor and its variant, the SR-32 Spectre spy plane (100% made by AI) | https://gitlab.com/nuclear-option-mods/si32-wraith/-/releases | MIT |
+| nvega.si32wraith 1.1.1 | SI-32 Wraith stealth interceptor and its variant, the SR-32 Spectre spy plane (100% made by AI) | https://gitlab.com/nuclear-option-mods/si32-wraith/-/releases | MIT |
 | nvega.f22merlin 0.2.2 | F-22 Merlin, a naval F-22 with swing wings (100% made by AI) | https://gitlab.com/nuclear-option-mods/f22-merlin/-/releases | MIT |
 
 legally-distinct-control uses the same plugin id as the original Ground Control (RTS) (`com.groundcontrol.rts`, same config file). Do not install both; the pack's exclusive mode moves the original out of `plugins/`.
