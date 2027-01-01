@@ -2,10 +2,10 @@
     "schema": 1,
     "id": "nuclear-option-modpack",
     "name": "Nvega's Nuclear Option pack",
-    "version": 14,
-    "versionName": "13.1",
+    "version": 15,
+    "versionName": "13.2",
     "gameVersion": null,
-    "published": "2026-12-31T06:18:01Z",
+    "published": "2027-01-01T00:19:09Z",
     "exclusive": true,
     "mods": [
         {
@@ -649,14 +649,14 @@
         {
             "id": "nvega.si32wraith",
             "source": "archive",
-            "version": "1.1.1",
+            "version": "1.1.2",
             "enabled": true,
             "extends": null,
             "files": [],
             "archive": {
-                "path": "SI-32_Wraith_1.1.1.zip",
-                "url": "https://gitlab.com/api/v4/projects/90776423/packages/generic/si32-wraith/1.1.1/SI-32_Wraith_1.1.1.zip",
-                "sha256": "2a7f5dbfe610f739ee0ca15993389384e1120306365ae031081b9b8c4777a542",
+                "path": "SI-32_Wraith_1.1.2.zip",
+                "url": "https://gitlab.com/api/v4/projects/90776423/packages/generic/si32-wraith/1.1.2/SI-32_Wraith_1.1.2.zip",
+                "sha256": "6c0913ac16c6713383d9ef752a88e2408fdbbe49ed0e403e6b431aec95337c8a",
                 "size": -1
             }
         },
@@ -1059,6 +1059,12 @@
         }
     ],
     "changelog": [
+        {
+            "version": 15,
+            "date": "2027-01-01T00:19:09Z",
+            "notes": "SI-32 Wraith and SR-32 Spectre 1.1.2: flying the Spectre flat out in someone else's game no longer gets you kicked (\"Disconnected: Unknown\") and locked out for 5 minutes. The host needs this version for it to work; everyone can still play together with v13.1. Not tested in multiplayer yet.",
+            "versionName": "13.2"
+        },
         {
             "version": 14,
             "date": "2026-12-31T06:18:01Z",
