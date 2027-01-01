@@ -2,10 +2,10 @@
     "schema": 1,
     "id": "nuclear-option-modpack",
     "name": "Nvega's Nuclear Option pack",
-    "version": 16,
-    "versionName": "13.3",
+    "version": 17,
+    "versionName": "13.4",
     "gameVersion": null,
-    "published": "2027-01-01T02:04:38Z",
+    "published": "2027-01-01T03:44:48Z",
     "exclusive": true,
     "mods": [
         {
@@ -128,7 +128,7 @@
         {
             "id": "MeridianWorks",
             "source": "files",
-            "version": "1.3.35",
+            "version": "1.3.36",
             "enabled": true,
             "extends": null,
             "files": [
@@ -147,8 +147,8 @@
                 {
                     "path": "MeridianWorksMod.dll",
                     "url": "files/MeridianWorks/MeridianWorksMod.dll",
-                    "sha256": "d5e29ef5bb55e6019fae84bab32095d27a5b5fd695318d30fe9518edb831f94f",
-                    "size": 58940928
+                    "sha256": "4f927fed02afe45d8d93dd8901443655e4548ef750d323534b42453761db34e9",
+                    "size": 58635264
                 }
             ],
             "archive": null
@@ -1059,6 +1059,12 @@
         }
     ],
     "changelog": [
+        {
+            "version": 17,
+            "date": "2027-01-01T03:44:48Z",
+            "notes": "Meridian Works 1.3.36: the \"Outdated mods\" window no longer opens at every start. Fixed: two AAM-41 or AAM-63 fired at the same aircraft from long range both missed; GBO-900 and GBP-500 could lose armour penetration on direct hits; GBO-900 dropped without a target from high up was aimed wrong; the HSM-160 booster and second stage did not show for guests; cruise missile routes of guests skipped to the last point; laser rings in the 3D HUD. IRM-L7 and SRM-8 are harder to decoy with flares again, as their author made them. Everyone should update together. Started once to the main menu, not tested in a match yet.",
+            "versionName": "13.4"
+        },
         {
             "version": 16,
             "date": "2027-01-01T02:04:38Z",
