@@ -2,10 +2,10 @@
     "schema": 1,
     "id": "nuclear-option-modpack",
     "name": "Nvega's Nuclear Option pack",
-    "version": 15,
-    "versionName": "13.2",
+    "version": 16,
+    "versionName": "13.3",
     "gameVersion": null,
-    "published": "2027-01-01T00:19:09Z",
+    "published": "2027-01-01T02:04:38Z",
     "exclusive": true,
     "mods": [
         {
@@ -519,7 +519,7 @@
         {
             "id": "legally-distinct-control",
             "source": "files",
-            "version": "1.0.0.9.2",
+            "version": "1.0.0.9.3",
             "enabled": true,
             "extends": null,
             "files": [
@@ -562,8 +562,8 @@
                 {
                     "path": "legally-distinct-control/README.md",
                     "url": "files/legally-distinct-control/legally-distinct-control/README.md",
-                    "sha256": "e0791283221a653c6d812deb335a714c9c3a111baa8d627c8cc043a12df1f88f",
-                    "size": 3264
+                    "sha256": "03f9788ff306ddef4a31f06a7ecc7652d63db827932b75979fd199c9132068ac",
+                    "size": 3562
                 },
                 {
                     "path": "legally-distinct-control/legally-distinct-control Inland.json",
@@ -580,8 +580,8 @@
                 {
                     "path": "legally-distinct-control/legally-distinct-control.dll",
                     "url": "files/legally-distinct-control/legally-distinct-control/legally-distinct-control.dll",
-                    "sha256": "4bc9ac89ab701fb4add3eace916848f8dcf4bb8d038e4424e048a0f7a90e8ef5",
-                    "size": 1955840
+                    "sha256": "b780a4393ee37bffde331c77815ff560e0f2bcef7b628f1fdb8d944dbeeca5c5",
+                    "size": 1956864
                 }
             ],
             "archive": null
@@ -1059,6 +1059,12 @@
         }
     ],
     "changelog": [
+        {
+            "version": 16,
+            "date": "2027-01-01T02:04:38Z",
+            "notes": "RTS mode: dragging with the left button on the map now draws a selection box, and dragging with the middle button moves only the map, not the camera behind it. Hover text no longer stays on screen after you leave a button. Everyone can still play together with v13.2. Not tested in the game yet.",
+            "versionName": "13.3"
+        },
         {
             "version": 15,
             "date": "2027-01-01T00:19:09Z",
